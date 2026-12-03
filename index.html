@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Studies Adventure — Grade 1</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', system-ui, sans-serif;
+      --font-body: 'Nunito', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 45%, #fefce8 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+    .silhouette-wrap svg {
+      transition: filter 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .is-silhouette svg {
+      filter: brightness(0) saturate(100%) opacity(0.88) drop-shadow(0 6px 12px rgba(15, 23, 42, 0.25));
+      transform: scale(0.95);
+    }
+    .is-revealed svg {
+      filter: brightness(1) saturate(100%) drop-shadow(0 10px 18px rgba(37, 99, 235, 0.25));
+      transform: scale(1.06);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-wiggle {
+      animation: wiggle 0.42s ease-in-out;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(2px);
+    }
+    .nav-pill {
+      transition: all 0.18s ease;
+    }
+    .nav-pill.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.32);
+    }
+    .sticker-card {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .sticker-unlocked {
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #fef9c3 100%);
+      box-shadow: 0 6px 14px rgba(234, 179, 8, 0.22), inset 0 0 0 3px #ffffff;
+    }
+    .sticker-unlocked:hover {
+      transform: scale(1.07) rotate(-2deg);
+    }
+    .sticker-locked {
+      filter: grayscale(100%) opacity(0.45);
+      background: #f1f5f9;
+    }
+    .drag-card {
+      touch-action: none;
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .drag-card:hover {
+      transform: translateY(-3px);
+    }
+    .basket-zone {
+      transition: all 0.2s ease;
+    }
+    .basket-zone.drag-over {
+      background-color: #fef3c7;
+      border-color: #f59e0b;
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body class="pb-12">
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 text-white shadow-lg border-b-4 border-amber-400">
+    <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="header-mascot" class="w-12 h-12 sm:w-14 sm:h-14 bg-white/15 rounded-2xl p-1.5 flex items-center justify-center animate-float shrink-0"></div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-tight">Computer Studies</h1>
+            <span class="bg-amber-400 text-slate-900 text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">Grade 1</span>
+          </div>
+          <p class="text-xs sm:text-sm text-sky-100 font-semibold">Know it. Understand it. You've got this!</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-xl flex items-center gap-1.5 border border-white/25" title="Total Stars Earned">
+          <span class="text-amber-300 text-lg leading-none">★</span>
+          <span id="total-stars" class="font-display font-bold text-base sm:text-lg">0</span>
+          <span class="text-xs text-sky-100 hidden sm:inline">Stars</span>
+        </div>
+        <button id="header-sticker-btn" type="button" class="bg-white/20 hover:bg-white/30 backdrop-blur-sm px-3 py-1.5 rounded-xl flex items-center gap-1.5 border border-white/25 transition" title="View Dino & Insect Stickers">
+          <span class="text-lg leading-none">🦖</span>
+          <span id="header-sticker-count" class="font-display font-bold text-base sm:text-lg">0/12</span>
+        </button>
+        <button id="sound-toggle" type="button" class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 border border-white/25 transition" aria-label="Toggle sound effects">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden sm:inline">Sound On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-sky-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+      <button type="button" data-tab="study" class="nav-pill active whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
+        <span>📚</span> Study Corner
+      </button>
+      <button type="button" data-tab="silhouette" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
+        <span>🕵️</span> Mystery Silhouette
+      </button>
+      <button type="button" data-tab="truefalse" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
+        <span>✅</span> True or False
+      </button>
+      <button type="button" data-tab="fillblanks" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
+        <span>✏️</span> Fill in the Blanks
+      </button>
+      <button type="button" data-tab="sorter" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
+        <span>🧺</span> Input / Output / Storage
+      </button>
+      <button type="button" data-tab="builder" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
+        <span>🧩</span> Sentence Builder
+      </button>
+      <button type="button" data-tab="dragdrop" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
+        <span>🎯</span> Drag &amp; Drop
+      </button>
+      <button type="button" data-tab="checklist" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
+        <span>🏆</span> Checklist &amp; Trophy
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 pt-6">
+
+    <!-- ==================== 1. STUDY CORNER ==================== -->
+    <section id="tab-study" class="tab-panel space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-sky-200 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-blue-800">📚 Study Corner</h2>
+          <p class="text-slate-600 font-semibold mt-1">Tap any card to hear it read aloud and learn everything on your study guide!</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="study-subtabs">
+          <button type="button" data-subtab="parts" class="study-subbtn bg-blue-600 text-white px-3.5 py-2 rounded-xl text-sm font-extrabold shadow-sm">🖥️ Computer Parts</button>
+          <button type="button" data-subtab="basics" class="study-subbtn bg-sky-100 text-blue-900 hover:bg-sky-200 px-3.5 py-2 rounded-xl text-sm font-extrabold">💡 What &amp; I/O/S</button>
+          <button type="button" data-subtab="uses" class="study-subbtn bg-sky-100 text-blue-900 hover:bg-sky-200 px-3.5 py-2 rounded-xl text-sm font-extrabold">🎮 Uses &amp; Places</button>
+        </div>
+      </div>
+
+      <!-- Subtab: Computer Parts -->
+      <div id="study-parts" class="study-subpanel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Subtab: What is a Computer + Input/Output/Storage -->
+      <div id="study-basics" class="study-subpanel hidden space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-emerald-300">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="bg-emerald-600 text-white px-4 py-1 rounded-full text-sm font-extrabold">What is a Computer?</span>
+              <button type="button" class="read-btn bg-emerald-100 hover:bg-emerald-200 text-emerald-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="What is a Computer? A computer is an electronic device that works with data. We use computers at school, home and in many places. Its basic functions are to take data, process it, and give information.">🔊 Read</button>
+            </div>
+            <div class="flex items-center gap-4">
+              <div id="study-laptop-art" class="w-24 h-24 shrink-0"></div>
+              <ul class="space-y-2 text-slate-700 font-bold text-sm sm:text-base">
+                <li class="flex items-start gap-2"><span class="text-emerald-600">●</span> A computer is an <strong>electronic device</strong> that works with <strong>data</strong>.</li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600">●</span> We use computers at <strong>school, home</strong> and in many places.</li>
+              </ul>
+            </div>
+            <div class="mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">Basic Functions of a Computer:</p>
+              <div class="flex items-center justify-between text-center gap-2 text-xs sm:text-sm font-extrabold text-emerald-950">
+                <span class="bg-white px-2.5 py-1.5 rounded-xl border border-emerald-200 flex-1">1. Take Data</span>
+                <span>➔</span>
+                <span class="bg-white px-2.5 py-1.5 rounded-xl border border-emerald-200 flex-1">2. Process It</span>
+                <span>➔</span>
+                <span class="bg-white px-2.5 py-1.5 rounded-xl border border-emerald-200 flex-1">3. Give Info</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-purple-300">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="bg-purple-600 text-white px-4 py-1 rounded-full text-sm font-extrabold">Input, Output &amp; Storage</span>
+              <button type="button" class="read-btn bg-purple-100 hover:bg-purple-200 text-purple-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="Input means put data in, like a keyboard and mouse. Output means get information out, like a monitor, speakers, and printer. Storage means keep information, like files on a USB flash drive.">🔊 Read</button>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base">
+              <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 flex items-center gap-3">
+                <span class="text-2xl">⌨️</span>
+                <div>
+                  <span class="font-extrabold text-blue-800">Input:</span> Put data <strong>in</strong> (keyboard, mouse).
+                </div>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-center gap-3">
+                <span class="text-2xl">🖥️</span>
+                <div>
+                  <span class="font-extrabold text-amber-800">Output:</span> Get information <strong>out</strong> (monitor, speakers, printer).
+                </div>
+              </div>
+              <div class="bg-purple-50 border border-purple-200 rounded-2xl p-3 flex items-center gap-3">
+                <span class="text-2xl">💾</span>
+                <div>
+                  <span class="font-extrabold text-purple-800">Storage:</span> <strong>Keep</strong> information (e.g. files on a USB drive).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtab: Uses & Places -->
+      <div id="study-uses" class="study-subpanel hidden grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-green-300">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="bg-green-600 text-white px-4 py-1 rounded-full text-sm font-extrabold">Computer Uses</span>
+            <button type="button" class="read-btn bg-green-100 hover:bg-green-200 text-green-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="We use computers to: Type and write, Play games, Draw and create, Find information, and Talk to family and friends.">🔊 Read</button>
+          </div>
+          <p class="font-extrabold text-slate-700 mb-3">We use computers to:</p>
+          <ul class="space-y-2.5 text-slate-800 font-bold">
+            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2 rounded-xl border border-green-200"><span>✅</span> Type and write</li>
+            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2 rounded-xl border border-green-200"><span>✅</span> Play games</li>
+            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2 rounded-xl border border-green-200"><span>✅</span> Draw and create</li>
+            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2 rounded-xl border border-green-200"><span>✅</span> Find information</li>
+            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2 rounded-xl border border-green-200"><span>✅</span> Talk to family and friends</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-orange-300">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="bg-orange-500 text-white px-4 py-1 rounded-full text-sm font-extrabold">Places Computers Are Used</span>
+            <button type="button" class="read-btn bg-orange-100 hover:bg-orange-200 text-orange-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="Places computers are used include School, Home, Church, and Hospital.">🔊 Read</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3" id="study-places-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MYSTERY SILHOUETTE ==================== -->
+    <section id="tab-silhouette" class="tab-panel hidden">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-2 border-indigo-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-indigo-800">🕵️ Mystery Silhouette Reveal</h2>
+            <p class="text-slate-600 font-semibold text-sm sm:text-base">Read the clue, look at the shadow, and pick from 5 choices to reveal the picture!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="sil-progress" class="bg-indigo-100 text-indigo-900 font-extrabold px-3.5 py-1.5 rounded-xl text-sm">1 / 7</span>
+            <button id="sil-reset" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-3 py-1.5 rounded-xl text-sm">🔄 Restart</button>
+          </div>
+        </div>
+
+        <div id="sil-game-area" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <!-- Left: Silhouette Stage -->
+          <div class="bg-gradient-to-br from-sky-100 via-indigo-50 to-amber-50 rounded-3xl p-6 border-2 border-indigo-200 flex flex-col items-center justify-center min-h-[260px] relative">
+            <span id="sil-badge" class="absolute top-3 left-3 bg-slate-800 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">❓ Mystery Shadow</span>
+            <div id="sil-art" class="silhouette-wrap is-silhouette w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center my-2"></div>
+            <div id="sil-reveal-name" class="hidden mt-2 text-2xl font-display font-bold text-indigo-800 animate-pop"></div>
+          </div>
+
+          <!-- Right: Clue & 5 Options -->
+          <div class="space-y-4">
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">What It Does:</span>
+                <button id="sil-speak" type="button" class="bg-amber-200 hover:bg-amber-300 text-amber-950 px-2.5 py-1 rounded-lg text-xs font-extrabold">🔊 Hear Clue</button>
+              </div>
+              <p id="sil-clue" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug"></p>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Choose 1 of the 5 options:</p>
+              <div id="sil-options" class="grid grid-cols-1 gap-2.5"></div>
+            </div>
+
+            <div id="sil-feedback" class="hidden rounded-2xl p-3.5 font-bold text-sm sm:text-base"></div>
+
+            <button id="sil-next" type="button" class="hidden w-full bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-lg py-3 rounded-2xl shadow-md btn-3d">
+              Next Mystery Part ➜
+            </button>
+          </div>
+        </div>
+
+        <div id="sil-complete" class="hidden text-center py-8 space-y-4 animate-pop">
+          <div class="text-6xl">🎉</div>
+          <h3 class="text-3xl font-bold text-indigo-800">All Pictures Revealed!</h3>
+          <p id="sil-final-msg" class="text-lg font-bold text-slate-700"></p>
+          <button id="sil-play-again" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-md btn-3d">Play Mystery Silhouette Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TRUE OR FALSE ==================== -->
+    <section id="tab-truefalse" class="tab-panel hidden">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-2 border-emerald-200 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-emerald-800">✅ True or False Challenge</h2>
+            <p class="text-slate-600 font-semibold text-sm sm:text-base">Covers computer parts, uses, places, and Input/Output/Storage!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="tf-progress" class="bg-emerald-100 text-emerald-900 font-extrabold px-3.5 py-1.5 rounded-xl text-sm">1 / 12</span>
+            <button id="tf-reset" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-3 py-1.5 rounded-xl text-sm">🔄 Restart</button>
+          </div>
+        </div>
+
+        <div id="tf-game-area" class="space-y-5">
+          <div class="bg-gradient-to-br from-emerald-50 to-sky-50 border-2 border-emerald-200 rounded-3xl p-6 text-center space-y-3">
+            <span id="tf-topic" class="inline-block bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">Topic</span>
+            <p id="tf-question" class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug"></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <button id="tf-btn-true" type="button" class="bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-xl sm:text-2xl py-4 rounded-2xl shadow-md border-b-4 border-emerald-700 btn-3d flex items-center justify-center gap-2">
+              <span>✅</span> TRUE
+            </button>
+            <button id="tf-btn-false" type="button" class="bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-xl sm:text-2xl py-4 rounded-2xl shadow-md border-b-4 border-rose-700 btn-3d flex items-center justify-center gap-2">
+              <span>❌</span> FALSE
+            </button>
+          </div>
+
+          <div id="tf-feedback" class="hidden rounded-2xl p-4 font-bold text-sm sm:text-base"></div>
+
+          <button id="tf-next" type="button" class="hidden w-full bg-blue-600 hover:bg-blue-700 text-white font-display font-bold text-lg py-3 rounded-2xl shadow-md btn-3d">
+            Next Question ➜
+          </button>
+        </div>
+
+        <div id="tf-complete" class="hidden text-center py-8 space-y-4 animate-pop">
+          <div class="text-6xl">🌟</div>
+          <h3 class="text-3xl font-bold text-emerald-800">True or False Complete!</h3>
+          <p id="tf-final-msg" class="text-lg font-bold text-slate-700"></p>
+          <button id="tf-play-again" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-md btn-3d">Play True or False Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FILL IN THE BLANKS ==================== -->
+    <section id="tab-fillblanks" class="tab-panel hidden">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-2 border-amber-200 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-amber-800">✏️ Fill in the Blanks</h2>
+            <p class="text-slate-600 font-semibold text-sm sm:text-base">Tap a word from the Word Bank to complete each sentence from the study guide!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="fb-progress" class="bg-amber-100 text-amber-900 font-extrabold px-3.5 py-1.5 rounded-xl text-sm">1 / 12</span>
+            <button id="fb-reset" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-3 py-1.5 rounded-xl text-sm">🔄 Restart</button>
+          </div>
+        </div>
+
+        <div id="fb-game-area" class="space-y-5">
+          <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-3xl p-6 text-center space-y-3">
+            <span id="fb-topic" class="inline-block bg-amber-500 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full">Topic</span>
+            <p id="fb-sentence" class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-relaxed"></p>
+          </div>
+
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Word Bank (Tap the missing word):</p>
+            <div id="fb-wordbank" class="flex flex-wrap gap-2.5 justify-center"></div>
+          </div>
+
+          <div id="fb-feedback" class="hidden rounded-2xl p-4 font-bold text-sm sm:text-base"></div>
+
+          <button id="fb-next" type="button" class="hidden w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-display font-bold text-lg py-3 rounded-2xl shadow-md btn-3d">
+            Next Sentence ➜
+          </button>
+        </div>
+
+        <div id="fb-complete" class="hidden text-center py-8 space-y-4 animate-pop">
+          <div class="text-6xl">✏️</div>
+          <h3 class="text-3xl font-bold text-amber-800">Fill in the Blanks Complete!</h3>
+          <p id="fb-final-msg" class="text-lg font-bold text-slate-700"></p>
+          <button id="fb-play-again" type="button" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-display font-bold px-6 py-3 rounded-2xl shadow-md btn-3d">Play Fill in the Blanks Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. INPUT / OUTPUT / STORAGE SORTER ==================== -->
+    <section id="tab-sorter" class="tab-panel hidden">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-2 border-purple-200 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-purple-800">🧺 Input, Output &amp; Storage Sorter</h2>
+            <p class="text-slate-600 font-semibold text-sm sm:text-base">Choose whether each device is <strong>Input</strong>, <strong>Output</strong>, or <strong>Storage</strong>!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="sort-progress" class="bg-purple-100 text-purple-900 font-extrabold px-3.5 py-1.5 rounded-xl text-sm">1 / 6</span>
+            <button id="sort-reset" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-3 py-1.5 rounded-xl text-sm">🔄 Restart</button>
+          </div>
+        </div>
+
+        <div id="sort-game-area" class="space-y-5">
+          <div class="bg-gradient-to-br from-purple-50 to-sky-50 border-2 border-purple-200 rounded-3xl p-6 flex flex-col items-center text-center">
+            <div id="sort-art" class="w-36 h-36 flex items-center justify-center mb-2"></div>
+            <h3 id="sort-name" class="text-2xl font-display font-bold text-purple-900"></h3>
+            <p id="sort-desc" class="text-slate-600 font-bold text-sm mt-1"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" data-cat="Input" class="sort-btn bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-lg py-4 px-3 rounded-2xl shadow-md border-b-4 border-sky-700 btn-3d">
+              ⌨️ Input<br><span class="text-xs font-body font-bold opacity-90">(Put data in)</span>
+            </button>
+            <button type="button" data-cat="Output" class="sort-btn bg-amber-500 hover:bg-amber-600 text-slate-900 font-display font-bold text-lg py-4 px-3 rounded-2xl shadow-md border-b-4 border-amber-700 btn-3d">
+              🖥️ Output<br><span class="text-xs font-body font-bold opacity-90">(Get info out)</span>
+            </button>
+            <button type="button" data-cat="Storage" class="sort-btn bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-lg py-4 px-3 rounded-2xl shadow-md border-b-4 border-purple-800 btn-3d">
+              💾 Storage<br><span class="text-xs font-body font-bold opacity-90">(Keep files)</span>
+            </button>
+          </div>
+
+          <div id="sort-feedback" class="hidden rounded-2xl p-4 font-bold text-sm sm:text-base"></div>
+          <button id="sort-next" type="button" class="hidden w-full bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-lg py-3 rounded-2xl shadow-md btn-3d">
+            Next Device ➜
+          </button>
+        </div>
+
+        <div id="sort-complete" class="hidden text-center py-8 space-y-4 animate-pop">
+          <div class="text-6xl">🧺</div>
+          <h3 class="text-3xl font-bold text-purple-800">Sorting Master!</h3>
+          <p id="sort-final-msg" class="text-lg font-bold text-slate-700"></p>
+          <button id="sort-play-again" type="button" class="bg-purple-600 hover:bg-purple-700 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-md btn-3d">Play Sorter Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5B. SENTENCE BUILDER ==================== -->
+    <section id="tab-builder" class="tab-panel hidden">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-2 border-cyan-200 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-cyan-800">🧩 Picture Sentence Builder</h2>
+            <p class="text-slate-600 font-semibold text-sm sm:text-base">Look at the picture and tap the jumbled word tiles in order to build the sentence!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="sb-progress" class="bg-cyan-100 text-cyan-900 font-extrabold px-3.5 py-1.5 rounded-xl text-sm">1 / 8</span>
+            <button id="sb-reset" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-3 py-1.5 rounded-xl text-sm">🔄 Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div id="sb-game-area" class="space-y-5">
+          <div class="bg-gradient-to-br from-cyan-50 to-sky-50 border-2 border-cyan-200 rounded-3xl p-5 flex flex-col items-center text-center">
+            <div id="sb-art" class="w-36 h-32 flex items-center justify-center mb-2"></div>
+            <span id="sb-part-label" class="bg-cyan-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">Computer Part</span>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Your Sentence (Tap a tile to remove it):</p>
+              <button id="sb-clear" type="button" class="text-xs font-extrabold text-cyan-700 hover:text-cyan-900 bg-cyan-50 hover:bg-cyan-100 px-2.5 py-1 rounded-lg">🧹 Clear</button>
+            </div>
+            <div id="sb-answer-zone" class="min-h-[64px] bg-slate-50 border-2 border-dashed border-cyan-300 rounded-2xl p-3 flex flex-wrap gap-2 items-center justify-center">
+              <span class="text-slate-400 font-bold text-sm">Tap words below to build your sentence...</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Jumbled Word Tiles:</p>
+            <div id="sb-word-bank" class="flex flex-wrap gap-2.5 justify-center"></div>
+          </div>
+
+          <button id="sb-check" type="button" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-display font-bold text-lg py-3 rounded-2xl shadow-md border-b-4 border-cyan-800 btn-3d">
+            ✅ Check My Sentence
+          </button>
+
+          <div id="sb-feedback" class="hidden rounded-2xl p-4 font-bold text-sm sm:text-base"></div>
+
+          <button id="sb-next" type="button" class="hidden w-full bg-blue-600 hover:bg-blue-700 text-white font-display font-bold text-lg py-3 rounded-2xl shadow-md btn-3d">
+            Next Picture ➜
+          </button>
+        </div>
+
+        <div id="sb-complete" class="hidden text-center py-8 space-y-4 animate-pop">
+          <div class="text-6xl">🧩</div>
+          <h3 class="text-3xl font-bold text-cyan-800">Sentence Builder Champion!</h3>
+          <p id="sb-final-msg" class="text-lg font-bold text-slate-700"></p>
+          <button id="sb-play-again" type="button" class="bg-cyan-600 hover:bg-cyan-700 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-md btn-3d">Play Sentence Builder Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5C. DRAG & DROP BASKET ==================== -->
+    <section id="tab-dragdrop" class="tab-panel hidden">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-2 border-orange-200 max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-orange-800">🎯 Drag &amp; Drop Picture Basket</h2>
+            <p class="text-slate-600 font-semibold text-sm sm:text-base">Read the question at the top, then drag the matching picture into the basket!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="dd-progress" class="bg-orange-100 text-orange-900 font-extrabold px-3.5 py-1.5 rounded-xl text-sm">1 / 8</span>
+            <button id="dd-reset" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-3 py-1.5 rounded-xl text-sm">🔄 Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div id="dd-game-area" class="space-y-6">
+          <!-- Top Question -->
+          <div class="bg-gradient-to-r from-orange-50 via-amber-50 to-yellow-50 border-2 border-orange-300 rounded-3xl p-5 text-center space-y-2">
+            <div class="flex items-center justify-center gap-2">
+              <span class="bg-orange-500 text-white text-xs font-extrabold px-3 py-1 rounded-full">Question</span>
+              <button id="dd-speak" type="button" class="bg-amber-200 hover:bg-amber-300 text-amber-950 px-2.5 py-1 rounded-lg text-xs font-extrabold">🔊 Read</button>
+            </div>
+            <p id="dd-question" class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug"></p>
+          </div>
+
+          <!-- Basket Drop Zone -->
+          <div id="dd-basket" class="basket-zone bg-sky-50 border-4 border-dashed border-sky-400 rounded-3xl p-6 min-h-[165px] flex flex-col items-center justify-center text-center">
+            <div id="dd-basket-empty" class="space-y-1 pointer-events-none">
+              <div class="text-5xl">🧺</div>
+              <p class="font-display font-bold text-lg text-sky-900">Drop the Correct Picture Here!</p>
+              <p class="text-xs font-bold text-sky-700">(Drag a picture below into this basket, or tap a picture then tap the basket)</p>
+            </div>
+            <div id="dd-basket-filled" class="hidden flex flex-col items-center animate-pop pointer-events-none">
+              <div id="dd-basket-art" class="w-28 h-24"></div>
+              <span id="dd-basket-name" class="font-display font-bold text-xl text-emerald-800 mt-1"></span>
+            </div>
+          </div>
+
+          <!-- Pictures Outside the Box -->
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3 text-center">Drag one of these pictures into the basket:</p>
+            <div id="dd-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+          </div>
+
+          <div id="dd-feedback" class="hidden rounded-2xl p-4 font-bold text-sm sm:text-base"></div>
+
+          <button id="dd-next" type="button" class="hidden w-full bg-orange-500 hover:bg-orange-600 text-white font-display font-bold text-lg py-3 rounded-2xl shadow-md btn-3d">
+            Next Basket ➜
+          </button>
+        </div>
+
+        <div id="dd-complete" class="hidden text-center py-8 space-y-4 animate-pop">
+          <div class="text-6xl">🧺</div>
+          <h3 class="text-3xl font-bold text-orange-800">Basket Master!</h3>
+          <p id="dd-final-msg" class="text-lg font-bold text-slate-700"></p>
+          <button id="dd-play-again" type="button" class="bg-orange-500 hover:bg-orange-600 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-md btn-3d">Play Drag &amp; Drop Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. QUICK REVIEW CHECKLIST & TROPHY ==================== -->
+    <section id="tab-checklist" class="tab-panel hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 shadow-lg border-2 border-pink-300">
+          <h2 class="text-2xl font-bold text-pink-700 mb-2">📋 Quick Review Checklist</h2>
+          <p class="text-slate-600 font-semibold text-sm mb-4">Check off each skill from your study guide as you master it!</p>
+          <div id="checklist-items" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-gradient-to-br from-amber-100 via-yellow-50 to-sky-100 rounded-3xl p-6 shadow-lg border-2 border-amber-300 flex flex-col items-center justify-center text-center space-y-4">
+          <div id="trophy-badge" class="text-7xl animate-float">🏆</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-amber-900">Your Trophy Room</h2>
+          <p class="text-lg font-extrabold text-slate-800">Total Stars Earned: <span id="trophy-stars" class="text-blue-700">0</span> ★</p>
+          <div id="score-breakdown" class="w-full bg-white/80 rounded-2xl p-4 text-left space-y-2 text-sm font-bold text-slate-700 border border-amber-200"></div>
+          <div class="bg-amber-400 text-slate-900 font-display font-bold px-5 py-2 rounded-full shadow-sm text-lg">
+            You Can Do It! ⭐
+          </div>
+        </div>
+      </div>
+
+      <!-- Dino & Insect Sticker Book -->
+      <div class="mt-6 bg-white rounded-3xl p-6 shadow-lg border-2 border-lime-300">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-emerald-800">🦖 Dino &amp; Insect Sticker Book 🦋</h2>
+            <p class="text-slate-600 font-semibold text-sm">Earn stars in the games to unlock all 12 Dinosaur &amp; Insect stickers! Tap an unlocked sticker for a fun fact.</p>
+          </div>
+          <div class="bg-lime-100 border border-lime-300 text-lime-900 font-extrabold px-4 py-2 rounded-2xl text-sm" id="next-sticker-hint">
+            Next sticker at 1 ★
+          </div>
+        </div>
+        <div id="sticker-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticker Unlocked Toast -->
+  <div id="sticker-toast" class="hidden fixed bottom-5 right-5 z-50 bg-gradient-to-r from-amber-400 via-yellow-300 to-lime-300 text-slate-900 px-5 py-3.5 rounded-3xl shadow-2xl border-4 border-white flex items-center gap-3 animate-pop max-w-xs cursor-pointer">
+    <div id="toast-emoji" class="text-4xl leading-none">🦖</div>
+    <div>
+      <div class="text-xs font-extrabold uppercase tracking-wider text-amber-950">New Sticker Unlocked!</div>
+      <div id="toast-title" class="font-display font-bold text-lg leading-tight">T-Rex</div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== SVG ILLUSTRATIONS ====================
+    const SVGS = {
+      mascot: `<svg viewBox="0 0 120 120" class="w-full h-full">
+        <rect x="18" y="14" width="84" height="62" rx="10" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+        <rect x="25" y="21" width="70" height="48" rx="6" fill="#38bdf8"/>
+        <circle cx="46" cy="40" r="6" fill="#0f172a"/><circle cx="48" cy="38" r="2" fill="#fff"/>
+        <circle cx="74" cy="40" r="6" fill="#0f172a"/><circle cx="76" cy="38" r="2" fill="#fff"/>
+        <path d="M46 53 Q60 66 74 53" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M52 76 L68 76 L72 88 L48 88 Z" fill="#475569"/>
+        <rect x="22" y="92" width="76" height="14" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/>
+        <rect x="28" y="96" width="64" height="6" rx="2" fill="#cbd5e1"/>
+      </svg>`,
+
+      monitor: `<svg viewBox="0 0 140 120" class="w-full h-full">
+        <rect x="14" y="12" width="112" height="74" rx="10" fill="#334155" stroke="#0f172a" stroke-width="3.5"/>
+        <rect x="22" y="20" width="96" height="56" rx="5" fill="#38bdf8"/>
+        <path d="M22 62 L52 40 L72 56 L92 36 L118 62 L118 76 L22 76 Z" fill="#0284c7" opacity="0.55"/>
+        <circle cx="44" cy="36" r="7" fill="#fde047"/>
+        <rect x="58" y="86" width="24" height="14" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+        <rect x="38" y="98" width="64" height="10" rx="5" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+      </svg>`,
+
+      keyboard: `<svg viewBox="0 0 150 110" class="w-full h-full">
+        <path d="M18 32 L132 32 Q142 32 142 42 L144 82 Q144 92 134 92 L16 92 Q6 92 6 82 L8 42 Q8 32 18 32 Z" fill="#475569" stroke="#0f172a" stroke-width="3.5"/>
+        <g fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5">
+          <rect x="16" y="40" width="12" height="10" rx="2"/><rect x="31" y="40" width="12" height="10" rx="2"/>
+          <rect x="46" y="40" width="12" height="10" rx="2"/><rect x="61" y="40" width="12" height="10" rx="2"/>
+          <rect x="76" y="40" width="12" height="10" rx="2"/><rect x="91" y="40" width="12" height="10" rx="2"/>
+          <rect x="106" y="40" width="12" height="10" rx="2"/><rect x="121" y="40" width="14" height="10" rx="2"/>
+          <rect x="16" y="54" width="16" height="10" rx="2"/><rect x="35" y="54" width="12" height="10" rx="2"/>
+          <rect x="50" y="54" width="12" height="10" rx="2"/><rect x="65" y="54" width="12" height="10" rx="2"/>
+          <rect x="80" y="54" width="12" height="10" rx="2"/><rect x="95" y="54" width="12" height="10" rx="2"/>
+          <rect x="110" y="54" width="25" height="10" rx="2"/>
+          <rect x="16" y="68" width="20" height="12" rx="2"/><rect x="40" y="68" width="58" height="12" rx="3"/>
+          <rect x="102" y="68" width="15" height="12" rx="2"/><rect x="120" y="68" width="15" height="12" rx="2"/>
+        </g>
+      </svg>`,
+
+      mouse: `<svg viewBox="0 0 120 120" class="w-full h-full">
+        <path d="M60 12 C60 4 76 4 76 14" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+        <rect x="32" y="18" width="56" height="88" rx="28" fill="#64748b" stroke="#0f172a" stroke-width="3.5"/>
+        <path d="M32 52 L88 52" stroke="#0f172a" stroke-width="3"/>
+        <path d="M60 18 L60 52" stroke="#0f172a" stroke-width="3"/>
+        <rect x="55" y="28" width="10" height="16" rx="5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+      </svg>`,
+
+      systemUnit: `<svg viewBox="0 0 120 120" class="w-full h-full">
+        <rect x="30" y="10" width="60" height="100" rx="8" fill="#475569" stroke="#0f172a" stroke-width="3.5"/>
+        <rect x="38" y="20" width="44" height="12" rx="3" fill="#1e293b"/>
+        <rect x="38" y="38" width="44" height="10" rx="3" fill="#1e293b"/>
+        <circle cx="60" cy="68" r="9" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/>
+        <rect x="40" y="88" width="40" height="12" rx="2" fill="#334155"/>
+        <line x1="44" y1="92" x2="76" y2="92" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="44" y1="96" x2="76" y2="96" stroke="#94a3b8" stroke-width="2"/>
+      </svg>`,
+
+      speakers: `<svg viewBox="0 0 140 120" class="w-full h-full">
+        <rect x="14" y="18" width="48" height="84" rx="8" fill="#475569" stroke="#0f172a" stroke-width="3.5"/>
+        <circle cx="38" cy="40" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+        <circle cx="38" cy="74" r="16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+        <circle cx="38" cy="74" r="6" fill="#38bdf8"/>
+        <rect x="78" y="18" width="48" height="84" rx="8" fill="#475569" stroke="#0f172a" stroke-width="3.5"/>
+        <circle cx="102" cy="40" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+        <circle cx="102" cy="74" r="16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+        <circle cx="102" cy="74" r="6" fill="#38bdf8"/>
+      </svg>`,
+
+      printer: `<svg viewBox="0 0 140 120" class="w-full h-full">
+        <rect x="38" y="12" width="64" height="28" rx="3" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+        <rect x="16" y="34" width="108" height="54" rx="10" fill="#64748b" stroke="#0f172a" stroke-width="3.5"/>
+        <rect x="28" y="66" width="84" height="16" rx="3" fill="#1e293b"/>
+        <rect x="38" y="74" width="64" height="32" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+        <line x1="48" y1="84" x2="92" y2="84" stroke="#94a3b8" stroke-width="3"/>
+        <line x1="48" y1="94" x2="80" y2="94" stroke="#94a3b8" stroke-width="3"/>
+        <circle cx="104" cy="48" r="5" fill="#4ade80"/>
+      </svg>`,
+
+      usb: `<svg viewBox="0 0 140 120" class="w-full h-full">
+        <rect x="22" y="36" width="68" height="48" rx="10" fill="#2563eb" stroke="#0f172a" stroke-width="3.5"/>
+        <rect x="90" y="44" width="28" height="32" rx="3" fill="#cbd5e1" stroke="#0f172a" stroke-width="3"/>
+        <rect x="100" y="51" width="8" height="6" fill="#334155"/>
+        <rect x="100" y="63" width="8" height="6" fill="#334155"/>
+        <rect x="36" y="52" width="38" height="16" rx="4" fill="#60a5fa"/>
+      </svg>`,
+
+      laptop: `<svg viewBox="0 0 140 120" class="w-full h-full">
+        <rect x="24" y="18" width="92" height="60" rx="7" fill="#334155" stroke="#0f172a" stroke-width="3.5"/>
+        <rect x="31" y="25" width="78" height="46" rx="4" fill="#38bdf8"/>
+        <polygon points="22,78 118,78 130,100 10,100" fill="#64748b" stroke="#0f172a" stroke-width="3.5"/>
+        <rect x="54" y="88" width="32" height="7" rx="2" fill="#cbd5e1"/>
+      </svg>`
+    };
+
+    // ==================== GAME DATA ====================
+    const PARTS_DATA = [
+      {
+        id: 'monitor',
+        name: 'Monitor',
+        short: 'Shows pictures and words',
+        category: 'Output',
+        clue: 'I look like a TV screen and I show pictures and words!',
+        svg: SVGS.monitor,
+        color: 'border-sky-300 bg-sky-50'
+      },
+      {
+        id: 'keyboard',
+        name: 'Keyboard',
+        short: 'Lets you type',
+        category: 'Input',
+        clue: 'I have many letter and number buttons that let you type!',
+        svg: SVGS.keyboard,
+        color: 'border-indigo-300 bg-indigo-50'
+      },
+      {
+        id: 'mouse',
+        name: 'Mouse',
+        short: 'Lets you point and click',
+        category: 'Input',
+        clue: 'You hold me in your hand to point and click on the screen!',
+        svg: SVGS.mouse,
+        color: 'border-teal-300 bg-teal-50'
+      },
+      {
+        id: 'systemUnit',
+        name: 'System Unit',
+        short: 'Processes information',
+        category: 'Processing',
+        clue: 'I am the main box of the computer that processes information!',
+        svg: SVGS.systemUnit,
+        color: 'border-blue-300 bg-blue-50'
+      },
+      {
+        id: 'speakers',
+        name: 'Speakers',
+        short: 'Play sound',
+        category: 'Output',
+        clue: 'We come in a pair and play music and sound out loud!',
+        svg: SVGS.speakers,
+        color: 'border-amber-300 bg-amber-50'
+      },
+      {
+        id: 'printer',
+        name: 'Printer',
+        short: 'Prints paper',
+        category: 'Output',
+        clue: 'I put your pictures and words onto real paper!',
+        svg: SVGS.printer,
+        color: 'border-rose-300 bg-rose-50'
+      },
+      {
+        id: 'usb',
+        name: 'USB Flash Drive',
+        short: 'Storage — keeps files',
+        category: 'Storage',
+        clue: 'I am a small storage device that keeps your files safe!',
+        svg: SVGS.usb,
+        color: 'border-purple-300 bg-purple-50'
+      }
+    ];
+
+    const PLACES_DATA = [
+      { name: 'School', icon: '🏫', desc: 'Helps teachers and students learn' },
+      { name: 'Home', icon: '🏠', desc: 'Play games, draw, and talk to family' },
+      { name: 'Church', icon: '⛪', desc: 'Shows songs and helps organize events' },
+      { name: 'Hospital', icon: '🏥', desc: 'Helps doctors keep patient records' }
+    ];
+
+    const TRUE_FALSE_QUESTIONS = [
+      { topic: 'What is a Computer?', q: 'A computer is an electronic device that works with data.', a: true, exp: 'Yes! A computer is an electronic device that takes data, processes it, and gives information.' },
+      { topic: 'Computer Parts', q: 'The Monitor lets you type letters and numbers.', a: false, exp: 'False! The Keyboard lets you type. The Monitor shows pictures and words.' },
+      { topic: 'Computer Parts', q: 'The Mouse lets you point and click on items.', a: true, exp: 'Correct! A mouse lets you point and click.' },
+      { topic: 'Computer Parts', q: 'The System Unit processes information.', a: true, exp: 'Yes! The System Unit is the brain box that processes information.' },
+      { topic: 'Computer Parts', q: 'Speakers are used to print paper.', a: false, exp: 'False! Speakers play sound. The Printer prints paper.' },
+      { topic: 'Input, Output & Storage', q: 'A Keyboard and Mouse are Input devices because they put data in.', a: true, exp: 'Correct! Input means putting data into the computer.' },
+      { topic: 'Input, Output & Storage', q: 'A Monitor, Speakers, and Printer are Output devices.', a: true, exp: 'Yes! Output devices get information out of the computer.' },
+      { topic: 'Input, Output & Storage', q: 'Storage means throwing away all your files.', a: false, exp: 'False! Storage means keeping information, like saving files.' },
+      { topic: 'Computer Uses', q: 'We can use computers to draw, create, and play games.', a: true, exp: 'Yes! We use computers to type and write, play games, draw and create, find information, and talk to family and friends.' },
+      { topic: 'Computer Uses', q: 'We cannot use computers to talk to family and friends.', a: false, exp: 'False! Talking to family and friends is one of the main uses of a computer!' },
+      { topic: 'Places Computers Are Used', q: 'Computers are used at School, Home, Church, and Hospital.', a: true, exp: 'Yes! Those are the four places shown on your study guide.' },
+      { topic: 'Basic Functions', q: 'The basic functions of a computer are to take data, process it, and give information.', a: true, exp: 'Awesome! Take data -> Process it -> Give information.' }
+    ];
+
+    const FILL_BLANKS_QUESTIONS = [
+      { topic: 'What is a Computer?', sentence: 'A computer is an _______ device that works with data.', answer: 'electronic', options: ['electronic', 'wooden', 'paper', 'plastic'] },
+      { topic: 'Computer Parts', sentence: 'The _______ shows pictures and words.', answer: 'Monitor', options: ['Monitor', 'Keyboard', 'Printer', 'Speakers'] },
+      { topic: 'Computer Parts', sentence: 'The _______ lets you type.', answer: 'Keyboard', options: ['Mouse', 'Keyboard', 'Monitor', 'System Unit'] },
+      { topic: 'Computer Parts', sentence: 'The _______ lets you point and click.', answer: 'Mouse', options: ['Printer', 'Speakers', 'Mouse', 'Monitor'] },
+      { topic: 'Computer Parts', sentence: 'The _______ processes information.', answer: 'System Unit', options: ['System Unit', 'Keyboard', 'Mouse', 'Printer'] },
+      { topic: 'Computer Parts', sentence: 'The _______ play sound.', answer: 'Speakers', options: ['Monitor', 'Speakers', 'Mouse', 'Keyboard'] },
+      { topic: 'Computer Parts', sentence: 'The _______ prints paper.', answer: 'Printer', options: ['Printer', 'System Unit', 'Speakers', 'Monitor'] },
+      { topic: 'Input, Output & Storage', sentence: '_______ means to put data in (like keyboard and mouse).', answer: 'Input', options: ['Input', 'Output', 'Storage', 'Printing'] },
+      { topic: 'Input, Output & Storage', sentence: '_______ means to get information out (like monitor, speakers, printer).', answer: 'Output', options: ['Input', 'Output', 'Storage', 'Typing'] },
+      { topic: 'Input, Output & Storage', sentence: '_______ means to keep information (for example, files).', answer: 'Storage', options: ['Input', 'Output', 'Storage', 'Clicking'] },
+      { topic: 'Computer Uses', sentence: 'We use computers to find _______ and talk to family and friends.', answer: 'information', options: ['information', 'apples', 'shoes', 'pillows'] },
+      { topic: 'Places Computers Are Used', sentence: 'Computers are used at School, Home, Church, and _______.', answer: 'Hospital', options: ['Hospital', 'Jungle', 'Ocean', 'Moon'] }
+    ];
+
+    const SORTER_ITEMS = [
+      { id: 'keyboard', name: 'Keyboard', desc: 'Lets you type letters and numbers into the computer', category: 'Input', svg: SVGS.keyboard },
+      { id: 'monitor', name: 'Monitor', desc: 'Shows pictures and words on the screen', category: 'Output', svg: SVGS.monitor },
+      { id: 'usb', name: 'USB Flash Drive', desc: 'Keeps your files and information safe', category: 'Storage', svg: SVGS.usb },
+      { id: 'mouse', name: 'Mouse', desc: 'Lets you point and click to tell the computer what to do', category: 'Input', svg: SVGS.mouse },
+      { id: 'speakers', name: 'Speakers', desc: 'Plays music and sound out from the computer', category: 'Output', svg: SVGS.speakers },
+      { id: 'printer', name: 'Printer', desc: 'Prints your pictures and words out onto paper', category: 'Output', svg: SVGS.printer }
+    ];
+
+    const DRAG_DROP_ITEMS = [
+      { id: 'monitor', name: 'Monitor', svg: SVGS.monitor, prompt: 'Drag the part that shows pictures and words into the basket!' },
+      { id: 'keyboard', name: 'Keyboard', svg: SVGS.keyboard, prompt: 'Drag the part that lets you type into the basket!' },
+      { id: 'mouse', name: 'Mouse', svg: SVGS.mouse, prompt: 'Drag the part that lets you point and click into the basket!' },
+      { id: 'systemUnit', name: 'System Unit', svg: SVGS.systemUnit, prompt: 'Drag the part that processes information into the basket!' },
+      { id: 'speakers', name: 'Speakers', svg: SVGS.speakers, prompt: 'Drag the part that plays sound into the basket!' },
+      { id: 'printer', name: 'Printer', svg: SVGS.printer, prompt: 'Drag the part that prints paper into the basket!' },
+      { id: 'usb', name: 'USB Flash Drive', svg: SVGS.usb, prompt: 'Drag the storage device that keeps files into the basket!' },
+      { id: 'laptop', name: 'Laptop Computer', svg: SVGS.laptop, prompt: 'Drag the electronic device we use at school and home into the basket!' }
+    ];
+
+    const SENTENCE_BUILDER_ITEMS = [
+      { id: 'monitor', label: 'Monitor', svg: SVGS.monitor, words: ['The', 'monitor', 'shows', 'pictures', 'and', 'words'] },
+      { id: 'keyboard', label: 'Keyboard', svg: SVGS.keyboard, words: ['The', 'keyboard', 'lets', 'you', 'type'] },
+      { id: 'mouse', label: 'Mouse', svg: SVGS.mouse, words: ['The', 'mouse', 'lets', 'you', 'point', 'and', 'click'] },
+      { id: 'systemUnit', label: 'System Unit', svg: SVGS.systemUnit, words: ['The', 'system', 'unit', 'processes', 'information'] },
+      { id: 'speakers', label: 'Speakers', svg: SVGS.speakers, words: ['The', 'speakers', 'play', 'sound'] },
+      { id: 'printer', label: 'Printer', svg: SVGS.printer, words: ['The', 'printer', 'prints', 'paper'] },
+      { id: 'usb', label: 'USB Flash Drive', svg: SVGS.usb, words: ['The', 'USB', 'drive', 'keeps', 'files'] },
+      { id: 'laptop', label: 'Computer', svg: SVGS.laptop, words: ['A', 'computer', 'works', 'with', 'data'] }
+    ];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const STICKERS_DATA = [
+      { id: 'trex', name: 'T-Rex', group: 'Dino', emoji: '🦖', starsNeeded: 1, fact: 'T-Rex says: Great start! A computer works with data!' },
+      { id: 'ladybug', name: 'Ladybug', group: 'Insect', emoji: '🐞', starsNeeded: 3, fact: 'Ladybug says: Spots on! Just like pixels on a Monitor!' },
+      { id: 'sauropod', name: 'Brontosaurus', group: 'Dino', emoji: '🦕', starsNeeded: 5, fact: 'Brontosaurus says: Long neck, big brain—like the System Unit!' },
+      { id: 'butterfly', name: 'Butterfly', group: 'Insect', emoji: '🦋', starsNeeded: 8, fact: 'Butterfly says: Use a computer to draw and create!' },
+      { id: 'bee', name: 'Honeybee', group: 'Insect', emoji: '🐝', starsNeeded: 11, fact: 'Honeybee says: Buzz! Speakers play sound out loud!' },
+      { id: 'dino_egg', name: 'Hatching Dino', group: 'Dino', emoji: '🐣', starsNeeded: 14, fact: 'Hatching Dino says: Input puts data into the computer!' },
+      { id: 'caterpillar', name: 'Caterpillar', group: 'Insect', emoji: '🐛', starsNeeded: 17, fact: 'Caterpillar says: Keyboards let you type letters and words!' },
+      { id: 'beetle', name: 'Shiny Beetle', group: 'Insect', emoji: '🪲', starsNeeded: 20, fact: 'Shiny Beetle says: Click, click! A Mouse lets you point and click!' },
+      { id: 'crocodile', name: 'Dino Gator', group: 'Dino', emoji: '🐊', starsNeeded: 24, fact: 'Dino Gator says: Storage keeps your files safe!' },
+      { id: 'ant', name: 'Busy Ant', group: 'Insect', emoji: '🐜', starsNeeded: 28, fact: 'Busy Ant says: Computers help people at School and Home!' },
+      { id: 'lizard', name: 'Tiny Raptor', group: 'Dino', emoji: '🦎', starsNeeded: 32, fact: 'Tiny Raptor says: Output gets information out to you!' },
+      { id: 'dragon', name: 'King Dino', group: 'Dino', emoji: '🐉', starsNeeded: 36, fact: 'King Dino says: You mastered Grade 1 Computer Studies!' }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      'I can name the main parts of a computer.',
+      'I know what input and output mean.',
+      'I can say where computers are used.',
+      'I know what a computer does.'
+    ];
+
+    // ==================== STATE & AUDIO ====================
+    const state = {
+      stars: 0,
+      soundOn: true,
+      silDeck: shuffleArray(PARTS_DATA),
+      silIndex: 0,
+      silScore: 0,
+      silAnswered: false,
+      tfDeck: shuffleArray(TRUE_FALSE_QUESTIONS),
+      tfIndex: 0,
+      tfScore: 0,
+      tfAnswered: false,
+      fbDeck: shuffleArray(FILL_BLANKS_QUESTIONS),
+      fbIndex: 0,
+      fbScore: 0,
+      fbAnswered: false,
+      sortDeck: shuffleArray(SORTER_ITEMS),
+      sortIndex: 0,
+      sortScore: 0,
+      sortAnswered: false,
+      sbDeck: shuffleArray(SENTENCE_BUILDER_ITEMS),
+      sbIndex: 0,
+      sbScore: 0,
+      sbAnswered: false,
+      sbTiles: [],
+      sbPickedIds: [],
+      ddDeck: shuffleArray(DRAG_DROP_ITEMS),
+      ddIndex: 0,
+      ddScore: 0,
+      ddAnswered: false,
+      ddSelectedId: null,
+      checked: [false, false, false, false]
+    };
+
+    let audioCtx = null;
+    function playSound(type) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.22);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.95;
+        u.pitch = 1.08;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function celebrate() {
+      try {
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 55, spread: 65, origin: { y: 0.65 } });
+        }
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showStickerToast(sticker) {
+      const toast = document.getElementById('sticker-toast');
+      document.getElementById('toast-emoji').textContent = sticker.emoji;
+      document.getElementById('toast-title').textContent = `${sticker.name} (${sticker.group})`;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3800);
+    }
+
+    function addStar(n = 1) {
+      const prevStars = state.stars;
+      state.stars += n;
+      document.getElementById('total-stars').textContent = state.stars;
+      document.getElementById('trophy-stars').textContent = state.stars;
+
+      const newlyUnlocked = STICKERS_DATA.filter(st => prevStars < st.starsNeeded && state.stars >= st.starsNeeded);
+      if (newlyUnlocked.length > 0) {
+        showStickerToast(newlyUnlocked[newlyUnlocked.length - 1]);
+        celebrate();
+      }
+      renderStickers();
+      renderBreakdown();
+    }
+
+    // ==================== NAVIGATION ====================
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSound('click');
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + target).classList.remove('hidden');
+        if (target === 'silhouette' && ((state.silIndex === 0 && !state.silAnswered) || state.silIndex >= state.silDeck.length)) resetSilhouette();
+        if (target === 'truefalse' && ((state.tfIndex === 0 && !state.tfAnswered) || state.tfIndex >= state.tfDeck.length)) resetTrueFalse();
+        if (target === 'fillblanks' && ((state.fbIndex === 0 && !state.fbAnswered) || state.fbIndex >= state.fbDeck.length)) resetFillBlanks();
+        if (target === 'sorter' && ((state.sortIndex === 0 && !state.sortAnswered) || state.sortIndex >= state.sortDeck.length)) resetSorter();
+        if (target === 'builder' && ((state.sbIndex === 0 && !state.sbAnswered) || state.sbIndex >= state.sbDeck.length)) resetSentenceBuilder();
+        if (target === 'dragdrop' && ((state.ddIndex === 0 && !state.ddAnswered) || state.ddIndex >= state.ddDeck.length)) resetDragDrop();
+      });
+    });
+
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      document.getElementById('sound-icon').textContent = state.soundOn ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = state.soundOn ? 'Sound On' : 'Muted';
+    });
+
+    // ==================== 1. STUDY CORNER ====================
+    function initStudyCorner() {
+      document.getElementById('header-mascot').innerHTML = SVGS.mascot;
+      document.getElementById('study-laptop-art').innerHTML = SVGS.laptop;
+
+      const partsGrid = document.getElementById('study-parts');
+      partsGrid.innerHTML = PARTS_DATA.map(part => `
+        <div class="rounded-3xl p-5 border-2 ${part.color} shadow-sm hover:shadow-md transition flex flex-col items-center text-center">
+          <div class="w-28 h-24 mb-2">${part.svg}</div>
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/80 text-slate-700 border border-slate-200 mb-1">${part.category}</span>
+          <h3 class="text-xl font-bold text-slate-900">${part.name}</h3>
+          <p class="text-slate-700 font-bold text-sm mt-1 mb-3">${part.short}</p>
+          <button type="button" class="read-btn mt-auto bg-white hover:bg-blue-600 hover:text-white text-blue-800 border border-blue-200 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition" data-say="${part.name}. ${part.short}.">
+            🔊 Read Aloud
+          </button>
+        </div>
+      `).join('');
+
+      const placesGrid = document.getElementById('study-places-grid');
+      placesGrid.innerHTML = PLACES_DATA.map(p => `
+        <div class="bg-orange-50 border border-orange-200 rounded-2xl p-3.5 text-center">
+          <div class="text-4xl mb-1">${p.icon}</div>
+          <div class="font-display font-bold text-lg text-orange-950">${p.name}</div>
+          <p class="text-xs font-bold text-slate-600 mt-0.5">${p.desc}</p>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.read-btn').forEach(b => {
+        b.addEventListener('click', () => speakText(b.getAttribute('data-say')));
+      });
+
+      document.querySelectorAll('.study-subbtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSound('click');
+          const sub = btn.getAttribute('data-subtab');
+          document.querySelectorAll('.study-subbtn').forEach(b => {
+            b.classList.remove('bg-blue-600', 'text-white');
+            b.classList.add('bg-sky-100', 'text-blue-900');
+          });
+          btn.classList.remove('bg-sky-100', 'text-blue-900');
+          btn.classList.add('bg-blue-600', 'text-white');
+          document.querySelectorAll('.study-subpanel').forEach(p => p.classList.add('hidden'));
+          document.getElementById('study-' + sub).classList.remove('hidden');
+        });
+      });
+    }
+
+    // ==================== 2. MYSTERY SILHOUETTE ====================
+    function getFiveOptions(correctPart) {
+      const others = PARTS_DATA.filter(p => p.id !== correctPart.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 4);
+      return [correctPart, ...others].sort(() => Math.random() - 0.5);
+    }
+
+    function renderSilhouette() {
+      const area = document.getElementById('sil-game-area');
+      const complete = document.getElementById('sil-complete');
+      if (state.silIndex >= state.silDeck.length) {
+        area.classList.add('hidden');
+        complete.classList.remove('hidden');
+        document.getElementById('sil-final-msg').textContent = `You revealed all ${state.silDeck.length} parts and scored ${state.silScore} / ${state.silDeck.length} on your first try!`;
+        celebrate();
+        return;
+      }
+
+      area.classList.remove('hidden');
+      complete.classList.add('hidden');
+      state.silAnswered = false;
+
+      const part = state.silDeck[state.silIndex];
+      document.getElementById('sil-progress').textContent = `${state.silIndex + 1} / ${state.silDeck.length}`;
+      document.getElementById('sil-badge').textContent = '❓ Mystery Shadow';
+      document.getElementById('sil-badge').className = 'absolute top-3 left-3 bg-slate-800 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full';
+
+      const artWrap = document.getElementById('sil-art');
+      artWrap.className = 'silhouette-wrap is-silhouette w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center my-2';
+      artWrap.innerHTML = part.svg;
+
+      const revName = document.getElementById('sil-reveal-name');
+      revName.classList.add('hidden');
+      revName.textContent = part.name;
+
+      document.getElementById('sil-clue').textContent = `"${part.clue}"`;
+      document.getElementById('sil-feedback').classList.add('hidden');
+      document.getElementById('sil-next').classList.add('hidden');
+
+      const options = getFiveOptions(part);
+      const optBox = document.getElementById('sil-options');
+      optBox.innerHTML = options.map(opt => `
+        <button type="button" data-id="${opt.id}" class="sil-opt-btn w-full text-left bg-slate-50 hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 px-4 py-2.5 rounded-2xl font-extrabold text-slate-800 transition flex items-center justify-between">
+          <span>${opt.name}</span>
+          <span class="text-xs text-slate-400">Tap to guess</span>
+        </button>
+      `).join('');
+
+      optBox.querySelectorAll('.sil-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleSilhouetteGuess(btn, part));
+      });
+    }
+
+    function handleSilhouetteGuess(btn, part) {
+      if (state.silAnswered) return;
+      const picked = btn.getAttribute('data-id');
+      const fb = document.getElementById('sil-feedback');
+
+      if (picked === part.id) {
+        state.silAnswered = true;
+        state.silScore++;
+        addStar(1);
+        playSound('correct');
+        celebrate();
+
+        // Reveal the picture!
+        const artWrap = document.getElementById('sil-art');
+        artWrap.classList.remove('is-silhouette');
+        artWrap.classList.add('is-revealed');
+
+        document.getElementById('sil-badge').textContent = '✨ Picture Revealed!';
+        document.getElementById('sil-badge').className = 'absolute top-3 left-3 bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full';
+
+        const revName = document.getElementById('sil-reveal-name');
+        revName.classList.remove('hidden');
+
+        btn.classList.remove('bg-slate-50', 'border-slate-200');
+        btn.classList.add('bg-emerald-500', 'border-emerald-600', 'text-white');
+        btn.querySelector('span:last-child').textContent = '✅ Correct!';
+
+        fb.className = 'rounded-2xl p-3.5 font-bold text-sm sm:text-base bg-emerald-100 text-emerald-900 border border-emerald-300 animate-pop';
+        fb.textContent = `Awesome! That's the ${part.name} — ${part.short}!`;
+        fb.classList.remove('hidden');
+
+        document.getElementById('sil-next').classList.remove('hidden');
+      } else {
+        playSound('wrong');
+        btn.classList.add('animate-wiggle', 'bg-rose-100', 'border-rose-300', 'text-rose-800');
+        btn.disabled = true;
+        btn.querySelector('span:last-child').textContent = '❌ Try another';
+        fb.className = 'rounded-2xl p-3.5 font-bold text-sm sm:text-base bg-rose-50 text-rose-800 border border-rose-200';
+        fb.textContent = 'Not quite! Read the clue and look closely at the shadow.';
+        fb.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('sil-speak').addEventListener('click', () => {
+      const part = state.silDeck[state.silIndex];
+      if (part) speakText(part.clue);
+    });
+    document.getElementById('sil-next').addEventListener('click', () => {
+      state.silIndex++;
+      renderSilhouette();
+    });
+    function resetSilhouette() {
+      state.silDeck = shuffleArray(PARTS_DATA);
+      state.silIndex = 0;
+      state.silScore = 0;
+      renderSilhouette();
+    }
+    document.getElementById('sil-reset').addEventListener('click', resetSilhouette);
+    document.getElementById('sil-play-again').addEventListener('click', resetSilhouette);
+
+    // ==================== 3. TRUE OR FALSE ====================
+    function renderTrueFalse() {
+      const area = document.getElementById('tf-game-area');
+      const complete = document.getElementById('tf-complete');
+      if (state.tfIndex >= state.tfDeck.length) {
+        area.classList.add('hidden');
+        complete.classList.remove('hidden');
+        document.getElementById('tf-final-msg').textContent = `You got ${state.tfScore} out of ${state.tfDeck.length} right!`;
+        celebrate();
+        return;
+      }
+
+      area.classList.remove('hidden');
+      complete.classList.add('hidden');
+      state.tfAnswered = false;
+
+      const item = state.tfDeck[state.tfIndex];
+      document.getElementById('tf-progress').textContent = `${state.tfIndex + 1} / ${state.tfDeck.length}`;
+      document.getElementById('tf-topic').textContent = item.topic;
+      document.getElementById('tf-question').textContent = item.q;
+      document.getElementById('tf-feedback').classList.add('hidden');
+      document.getElementById('tf-next').classList.add('hidden');
+      document.getElementById('tf-btn-true').disabled = false;
+      document.getElementById('tf-btn-false').disabled = false;
+    }
+
+    function answerTrueFalse(choice) {
+      if (state.tfAnswered) return;
+      state.tfAnswered = true;
+      document.getElementById('tf-btn-true').disabled = true;
+      document.getElementById('tf-btn-false').disabled = true;
+
+      const item = state.tfDeck[state.tfIndex];
+      const fb = document.getElementById('tf-feedback');
+      if (choice === item.a) {
+        state.tfScore++;
+        addStar(1);
+        playSound('correct');
+        fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-emerald-100 text-emerald-900 border border-emerald-300 animate-pop';
+        fb.textContent = '🎉 ' + item.exp;
+      } else {
+        playSound('wrong');
+        fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-rose-100 text-rose-900 border border-rose-300 animate-pop';
+        fb.textContent = '💡 ' + item.exp;
+      }
+      fb.classList.remove('hidden');
+      document.getElementById('tf-next').classList.remove('hidden');
+    }
+
+    document.getElementById('tf-btn-true').addEventListener('click', () => answerTrueFalse(true));
+    document.getElementById('tf-btn-false').addEventListener('click', () => answerTrueFalse(false));
+    document.getElementById('tf-next').addEventListener('click', () => {
+      state.tfIndex++;
+      renderTrueFalse();
+    });
+    function resetTrueFalse() {
+      state.tfDeck = shuffleArray(TRUE_FALSE_QUESTIONS);
+      state.tfIndex = 0;
+      state.tfScore = 0;
+      renderTrueFalse();
+    }
+    document.getElementById('tf-reset').addEventListener('click', resetTrueFalse);
+    document.getElementById('tf-play-again').addEventListener('click', resetTrueFalse);
+
+    // ==================== 4. FILL IN THE BLANKS ====================
+    function renderFillBlanks() {
+      const area = document.getElementById('fb-game-area');
+      const complete = document.getElementById('fb-complete');
+      if (state.fbIndex >= state.fbDeck.length) {
+        area.classList.add('hidden');
+        complete.classList.remove('hidden');
+        document.getElementById('fb-final-msg').textContent = `You completed ${state.fbScore} out of ${state.fbDeck.length} sentences!`;
+        celebrate();
+        return;
+      }
+
+      area.classList.remove('hidden');
+      complete.classList.add('hidden');
+      state.fbAnswered = false;
+
+      const item = state.fbDeck[state.fbIndex];
+      document.getElementById('fb-progress').textContent = `${state.fbIndex + 1} / ${state.fbDeck.length}`;
+      document.getElementById('fb-topic').textContent = item.topic;
+      document.getElementById('fb-sentence').innerHTML = item.sentence.replace(
+        '_______',
+        '<span id="fb-blank-slot" class="inline-block min-w-[110px] border-b-4 border-amber-500 text-blue-700 px-2 mx-1">?</span>'
+      );
+      document.getElementById('fb-feedback').classList.add('hidden');
+      document.getElementById('fb-next').classList.add('hidden');
+
+      const bank = document.getElementById('fb-wordbank');
+      const shuffled = shuffleArray(item.options);
+      bank.innerHTML = shuffled.map(word => `
+        <button type="button" data-word="${word}" class="fb-word-btn bg-white hover:bg-amber-100 border-2 border-amber-300 px-5 py-2.5 rounded-2xl font-display font-bold text-lg text-slate-800 shadow-sm btn-3d">
+          ${word}
+        </button>
+      `).join('');
+
+      bank.querySelectorAll('.fb-word-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleFillBlank(btn, item));
+      });
+    }
+
+    function handleFillBlank(btn, item) {
+      if (state.fbAnswered) return;
+      const word = btn.getAttribute('data-word');
+      const fb = document.getElementById('fb-feedback');
+      const slot = document.getElementById('fb-blank-slot');
+
+      if (word === item.answer) {
+        state.fbAnswered = true;
+        state.fbScore++;
+        addStar(1);
+        playSound('correct');
+        slot.textContent = word;
+        slot.className = 'inline-block bg-emerald-200 text-emerald-900 rounded-xl px-3 py-0.5 mx-1 animate-pop';
+        btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+        fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-emerald-100 text-emerald-900 border border-emerald-300 animate-pop';
+        fb.textContent = '⭐ Spot on! Great reading!';
+        fb.classList.remove('hidden');
+        document.getElementById('fb-next').classList.remove('hidden');
+      } else {
+        playSound('wrong');
+        btn.classList.add('animate-wiggle', 'bg-rose-100', 'border-rose-300', 'text-rose-800');
+        btn.disabled = true;
+        fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-rose-50 text-rose-800 border border-rose-200';
+        fb.textContent = 'Not that word — try another one from the Word Bank!';
+        fb.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('fb-next').addEventListener('click', () => {
+      state.fbIndex++;
+      renderFillBlanks();
+    });
+    function resetFillBlanks() {
+      state.fbDeck = shuffleArray(FILL_BLANKS_QUESTIONS);
+      state.fbIndex = 0;
+      state.fbScore = 0;
+      renderFillBlanks();
+    }
+    document.getElementById('fb-reset').addEventListener('click', resetFillBlanks);
+    document.getElementById('fb-play-again').addEventListener('click', resetFillBlanks);
+
+    // ==================== 5. INPUT / OUTPUT / STORAGE SORTER ====================
+    function renderSorter() {
+      const area = document.getElementById('sort-game-area');
+      const complete = document.getElementById('sort-complete');
+      if (state.sortIndex >= state.sortDeck.length) {
+        area.classList.add('hidden');
+        complete.classList.remove('hidden');
+        document.getElementById('sort-final-msg').textContent = `You sorted ${state.sortScore} out of ${state.sortDeck.length} devices correctly!`;
+        celebrate();
+        return;
+      }
+
+      area.classList.remove('hidden');
+      complete.classList.add('hidden');
+      state.sortAnswered = false;
+
+      const item = state.sortDeck[state.sortIndex];
+      document.getElementById('sort-progress').textContent = `${state.sortIndex + 1} / ${state.sortDeck.length}`;
+      document.getElementById('sort-art').innerHTML = item.svg;
+      document.getElementById('sort-name').textContent = item.name;
+      document.getElementById('sort-desc').textContent = item.desc;
+      document.getElementById('sort-feedback').classList.add('hidden');
+      document.getElementById('sort-next').classList.add('hidden');
+      document.querySelectorAll('.sort-btn').forEach(b => b.disabled = false);
+    }
+
+    document.querySelectorAll('.sort-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.sortAnswered) return;
+        state.sortAnswered = true;
+        document.querySelectorAll('.sort-btn').forEach(b => b.disabled = true);
+
+        const picked = btn.getAttribute('data-cat');
+        const item = state.sortDeck[state.sortIndex];
+        const fb = document.getElementById('sort-feedback');
+
+        if (picked === item.category) {
+          state.sortScore++;
+          addStar(1);
+          playSound('correct');
+          fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-emerald-100 text-emerald-900 border border-emerald-300 animate-pop';
+          fb.textContent = `🎉 Yes! The ${item.name} is a ${item.category} device.`;
+        } else {
+          playSound('wrong');
+          fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-rose-100 text-rose-900 border border-rose-300 animate-pop';
+          fb.textContent = `💡 Good try! The ${item.name} is actually a ${item.category} device.`;
+        }
+        fb.classList.remove('hidden');
+        document.getElementById('sort-next').classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('sort-next').addEventListener('click', () => {
+      state.sortIndex++;
+      renderSorter();
+    });
+    function resetSorter() {
+      state.sortDeck = shuffleArray(SORTER_ITEMS);
+      state.sortIndex = 0;
+      state.sortScore = 0;
+      renderSorter();
+    }
+    document.getElementById('sort-reset').addEventListener('click', resetSorter);
+    document.getElementById('sort-play-again').addEventListener('click', resetSorter);
+
+    // ==================== 5B. SENTENCE BUILDER ====================
+    function makeJumbledTiles(words) {
+      const indexed = words.map((w, idx) => ({ id: idx, word: w }));
+      let jumbled = shuffleArray(indexed);
+      if (words.length > 1 && jumbled.map(t => t.word).join(' ') === words.join(' ')) {
+        jumbled = [...jumbled.slice(1), jumbled[0]];
+      }
+      return jumbled;
+    }
+
+    function renderSentenceBuilder() {
+      const area = document.getElementById('sb-game-area');
+      const complete = document.getElementById('sb-complete');
+      if (state.sbIndex >= state.sbDeck.length) {
+        area.classList.add('hidden');
+        complete.classList.remove('hidden');
+        document.getElementById('sb-final-msg').textContent = `You built ${state.sbScore} out of ${state.sbDeck.length} sentences!`;
+        celebrate();
+        return;
+      }
+
+      area.classList.remove('hidden');
+      complete.classList.add('hidden');
+      state.sbAnswered = false;
+
+      const item = state.sbDeck[state.sbIndex];
+      state.sbTiles = makeJumbledTiles(item.words);
+      state.sbPickedIds = [];
+
+      document.getElementById('sb-progress').textContent = `${state.sbIndex + 1} / ${state.sbDeck.length}`;
+      document.getElementById('sb-art').innerHTML = item.svg;
+      document.getElementById('sb-part-label').textContent = item.label;
+      document.getElementById('sb-feedback').classList.add('hidden');
+      document.getElementById('sb-next').classList.add('hidden');
+      document.getElementById('sb-check').classList.remove('hidden');
+      document.getElementById('sb-check').disabled = false;
+
+      renderSentenceBuilderTiles();
+    }
+
+    function renderSentenceBuilderTiles() {
+      const zone = document.getElementById('sb-answer-zone');
+      const bank = document.getElementById('sb-word-bank');
+
+      if (state.sbPickedIds.length === 0) {
+        zone.innerHTML = '<span class="text-slate-400 font-bold text-sm">Tap words below to build your sentence...</span>';
+      } else {
+        zone.innerHTML = state.sbPickedIds.map(id => {
+          const tile = state.sbTiles.find(t => t.id === id);
+          return `<button type="button" data-remove="${id}" class="bg-cyan-600 hover:bg-cyan-700 text-white font-display font-bold text-base sm:text-lg px-3.5 py-1.5 rounded-xl shadow-sm btn-3d">${tile.word}</button>`;
+        }).join('');
+        zone.querySelectorAll('[data-remove]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.sbAnswered) return;
+            playSound('click');
+            const rid = Number(btn.getAttribute('data-remove'));
+            state.sbPickedIds = state.sbPickedIds.filter(x => x !== rid);
+            renderSentenceBuilderTiles();
+          });
+        });
+      }
+
+      bank.innerHTML = state.sbTiles.map(tile => {
+        const used = state.sbPickedIds.includes(tile.id);
+        return `<button type="button" data-pick="${tile.id}" ${used ? 'disabled' : ''} class="font-display font-bold text-base sm:text-lg px-4 py-2 rounded-2xl border-2 transition ${used ? 'bg-slate-100 border-slate-200 text-slate-300 cursor-default' : 'bg-white hover:bg-cyan-50 border-cyan-300 text-slate-800 shadow-sm btn-3d'}">${tile.word}</button>`;
+      }).join('');
+
+      bank.querySelectorAll('[data-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.sbAnswered) return;
+          playSound('click');
+          const pid = Number(btn.getAttribute('data-pick'));
+          if (!state.sbPickedIds.includes(pid)) {
+            state.sbPickedIds.push(pid);
+            renderSentenceBuilderTiles();
+          }
+        });
+      });
+    }
+
+    document.getElementById('sb-clear').addEventListener('click', () => {
+      if (state.sbAnswered) return;
+      playSound('click');
+      state.sbPickedIds = [];
+      document.getElementById('sb-feedback').classList.add('hidden');
+      renderSentenceBuilderTiles();
+    });
+
+    document.getElementById('sb-check').addEventListener('click', () => {
+      if (state.sbAnswered) return;
+      const item = state.sbDeck[state.sbIndex];
+      const built = state.sbPickedIds.map(id => state.sbTiles.find(t => t.id === id).word).join(' ');
+      const target = item.words.join(' ');
+      const fb = document.getElementById('sb-feedback');
+
+      if (state.sbPickedIds.length < item.words.length) {
+        playSound('wrong');
+        fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-amber-50 text-amber-900 border border-amber-300';
+        fb.textContent = 'Use all the word tiles to finish your sentence!';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      if (built === target) {
+        state.sbAnswered = true;
+        state.sbScore++;
+        addStar(1);
+        playSound('correct');
+        celebrate();
+        speakText(target);
+        fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-emerald-100 text-emerald-900 border border-emerald-300 animate-pop';
+        fb.textContent = `🎉 Great sentence! "${target}."`;
+        fb.classList.remove('hidden');
+        document.getElementById('sb-check').classList.add('hidden');
+        document.getElementById('sb-next').classList.remove('hidden');
+      } else {
+        playSound('wrong');
+        const zone = document.getElementById('sb-answer-zone');
+        zone.classList.add('animate-wiggle');
+        setTimeout(() => zone.classList.remove('animate-wiggle'), 450);
+        fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-rose-50 text-rose-800 border border-rose-200';
+        fb.textContent = 'Almost! Tap a tile in your sentence to move it and try a different order.';
+        fb.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('sb-next').addEventListener('click', () => {
+      state.sbIndex++;
+      renderSentenceBuilder();
+    });
+    function resetSentenceBuilder() {
+      state.sbDeck = shuffleArray(SENTENCE_BUILDER_ITEMS);
+      state.sbIndex = 0;
+      state.sbScore = 0;
+      renderSentenceBuilder();
+    }
+    document.getElementById('sb-reset').addEventListener('click', resetSentenceBuilder);
+    document.getElementById('sb-play-again').addEventListener('click', resetSentenceBuilder);
+
+    // ==================== 5C. DRAG & DROP BASKET ====================
+    function getDragChoices(correctItem) {
+      const others = DRAG_DROP_ITEMS.filter(x => x.id !== correctItem.id);
+      return shuffleArray([correctItem, ...shuffleArray(others).slice(0, 3)]);
+    }
+
+    function renderDragDrop() {
+      const area = document.getElementById('dd-game-area');
+      const complete = document.getElementById('dd-complete');
+      if (state.ddIndex >= state.ddDeck.length) {
+        area.classList.add('hidden');
+        complete.classList.remove('hidden');
+        document.getElementById('dd-final-msg').textContent = `You dropped ${state.ddScore} out of ${state.ddDeck.length} pictures into the basket!`;
+        celebrate();
+        return;
+      }
+
+      area.classList.remove('hidden');
+      complete.classList.add('hidden');
+      state.ddAnswered = false;
+      state.ddSelectedId = null;
+
+      const item = state.ddDeck[state.ddIndex];
+      document.getElementById('dd-progress').textContent = `${state.ddIndex + 1} / ${state.ddDeck.length}`;
+      document.getElementById('dd-question').textContent = item.prompt;
+      document.getElementById('dd-feedback').classList.add('hidden');
+      document.getElementById('dd-next').classList.add('hidden');
+
+      const basket = document.getElementById('dd-basket');
+      basket.className = 'basket-zone bg-sky-50 border-4 border-dashed border-sky-400 rounded-3xl p-6 min-h-[165px] flex flex-col items-center justify-center text-center';
+      document.getElementById('dd-basket-empty').classList.remove('hidden');
+      document.getElementById('dd-basket-filled').classList.add('hidden');
+
+      const choices = getDragChoices(item);
+      const box = document.getElementById('dd-choices');
+      box.innerHTML = choices.map(ch => `
+        <div draggable="true" data-dd-id="${ch.id}" class="drag-card bg-white border-2 border-orange-200 hover:border-orange-400 rounded-3xl p-4 shadow-sm cursor-grab active:cursor-grabbing flex flex-col items-center text-center">
+          <div class="w-24 h-20 pointer-events-none">${ch.svg}</div>
+          <span class="font-display font-bold text-sm text-slate-800 mt-1 pointer-events-none">${ch.name}</span>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('.drag-card').forEach(card => {
+        card.addEventListener('dragstart', e => {
+          if (state.ddAnswered) { e.preventDefault(); return; }
+          const id = card.getAttribute('data-dd-id');
+          e.dataTransfer.setData('text/plain', id);
+          card.style.opacity = '0.5';
+        });
+        card.addEventListener('dragend', () => {
+          card.style.opacity = '1';
+        });
+        // Tap-to-select fallback for touch devices
+        card.addEventListener('click', () => {
+          if (state.ddAnswered) return;
+          playSound('click');
+          state.ddSelectedId = card.getAttribute('data-dd-id');
+          box.querySelectorAll('.drag-card').forEach(c => c.classList.remove('ring-4', 'ring-orange-400'));
+          card.classList.add('ring-4', 'ring-orange-400');
+        });
+      });
+    }
+
+    function handleBasketDrop(droppedId) {
+      if (state.ddAnswered || !droppedId) return;
+      const item = state.ddDeck[state.ddIndex];
+      const fb = document.getElementById('dd-feedback');
+      const basket = document.getElementById('dd-basket');
+      const droppedObj = DRAG_DROP_ITEMS.find(x => x.id === droppedId);
+
+      if (droppedId === item.id) {
+        state.ddAnswered = true;
+        state.ddScore++;
+        addStar(1);
+        playSound('correct');
+        celebrate();
+
+        basket.className = 'basket-zone bg-emerald-50 border-4 border-solid border-emerald-400 rounded-3xl p-6 min-h-[165px] flex flex-col items-center justify-center text-center';
+        document.getElementById('dd-basket-empty').classList.add('hidden');
+        document.getElementById('dd-basket-filled').classList.remove('hidden');
+        document.getElementById('dd-basket-art').innerHTML = item.svg;
+        document.getElementById('dd-basket-name').textContent = item.name;
+
+        const pickedCard = document.querySelector(`[data-dd-id="${droppedId}"]`);
+        if (pickedCard) pickedCard.classList.add('opacity-35', 'pointer-events-none');
+
+        fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-emerald-100 text-emerald-900 border border-emerald-300 animate-pop';
+        fb.textContent = `🎉 Nice drop! That's the ${item.name}!`;
+        fb.classList.remove('hidden');
+        document.getElementById('dd-next').classList.remove('hidden');
+      } else {
+        playSound('wrong');
+        basket.classList.add('animate-wiggle');
+        setTimeout(() => basket.classList.remove('animate-wiggle'), 450);
+        fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-rose-50 text-rose-800 border border-rose-200';
+        fb.textContent = `Oops! That's the ${droppedObj ? droppedObj.name : 'wrong one'}. Try dragging another picture!`;
+        fb.classList.remove('hidden');
+      }
+    }
+
+    const ddBasketEl = document.getElementById('dd-basket');
+    ddBasketEl.addEventListener('dragover', e => {
+      e.preventDefault();
+      if (!state.ddAnswered) ddBasketEl.classList.add('drag-over');
+    });
+    ddBasketEl.addEventListener('dragleave', () => {
+      ddBasketEl.classList.remove('drag-over');
+    });
+    ddBasketEl.addEventListener('drop', e => {
+      e.preventDefault();
+      ddBasketEl.classList.remove('drag-over');
+      const id = e.dataTransfer.getData('text/plain');
+      handleBasketDrop(id);
+    });
+    ddBasketEl.addEventListener('click', () => {
+      if (state.ddSelectedId) handleBasketDrop(state.ddSelectedId);
+    });
+
+    document.getElementById('dd-speak').addEventListener('click', () => {
+      const item = state.ddDeck[state.ddIndex];
+      if (item) speakText(item.prompt);
+    });
+    document.getElementById('dd-next').addEventListener('click', () => {
+      state.ddIndex++;
+      renderDragDrop();
+    });
+    function resetDragDrop() {
+      state.ddDeck = shuffleArray(DRAG_DROP_ITEMS);
+      state.ddIndex = 0;
+      state.ddScore = 0;
+      renderDragDrop();
+    }
+    document.getElementById('dd-reset').addEventListener('click', resetDragDrop);
+    document.getElementById('dd-play-again').addEventListener('click', resetDragDrop);
+
+    // ==================== 6. CHECKLIST & TROPHY ====================
+    function renderChecklist() {
+      const box = document.getElementById('checklist-items');
+      box.innerHTML = CHECKLIST_ITEMS.map((text, idx) => `
+        <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition ${state.checked[idx] ? 'bg-emerald-50 border-emerald-400' : 'bg-pink-50/60 border-pink-200 hover:bg-pink-50'}">
+          <input type="checkbox" data-idx="${idx}" ${state.checked[idx] ? 'checked' : ''} class="w-5 h-5 accent-emerald-600 rounded cursor-pointer" />
+          <span class="font-bold text-slate-800 ${state.checked[idx] ? 'line-through text-emerald-800' : ''}">${text}</span>
+        </label>
+      `).join('');
+
+      box.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const i = Number(cb.getAttribute('data-idx'));
+          state.checked[i] = cb.checked;
+          if (cb.checked) {
+            playSound('correct');
+            if (state.checked.every(Boolean)) celebrate();
+          }
+          renderChecklist();
+        });
+      });
+    }
+
+    function renderStickers() {
+      const unlockedCount = STICKERS_DATA.filter(st => state.stars >= st.starsNeeded).length;
+      document.getElementById('header-sticker-count').textContent = `${unlockedCount}/${STICKERS_DATA.length}`;
+
+      const nextSt = STICKERS_DATA.find(st => state.stars < st.starsNeeded);
+      const hintEl = document.getElementById('next-sticker-hint');
+      if (nextSt) {
+        hintEl.textContent = `Next: ${nextSt.emoji} ${nextSt.name} at ${nextSt.starsNeeded} ★`;
+      } else {
+        hintEl.textContent = '🎉 All 12 Stickers Unlocked!';
+      }
+
+      const grid = document.getElementById('sticker-grid');
+      grid.innerHTML = STICKERS_DATA.map(st => {
+        const unlocked = state.stars >= st.starsNeeded;
+        return `
+          <button type="button" data-sticker="${st.id}" ${unlocked ? '' : 'disabled'} class="sticker-card rounded-3xl p-4 border-2 ${unlocked ? 'sticker-unlocked border-amber-300 cursor-pointer' : 'sticker-locked border-slate-200 cursor-default'} flex flex-col items-center text-center">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1 ${st.group === 'Dino' ? 'bg-emerald-100 text-emerald-800' : 'bg-pink-100 text-pink-800'}">${st.group}</span>
+            <div class="text-5xl my-1">${st.emoji}</div>
+            <div class="font-display font-bold text-base text-slate-900">${st.name}</div>
+            <div class="text-xs font-extrabold mt-1 ${unlocked ? 'text-amber-700' : 'text-slate-500'}">
+              ${unlocked ? '✨ Tap for fact!' : `🔒 Needs ${st.starsNeeded} ★`}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-sticker]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = STICKERS_DATA.find(x => x.id === btn.getAttribute('data-sticker'));
+          if (st && state.stars >= st.starsNeeded) {
+            playSound('correct');
+            speakText(st.fact);
+            showStickerToast(st);
+          }
+        });
+      });
+    }
+
+    document.getElementById('header-sticker-btn').addEventListener('click', () => {
+      document.querySelector('[data-tab="checklist"]').click();
+    });
+    document.getElementById('sticker-toast').addEventListener('click', () => {
+      document.getElementById('sticker-toast').classList.add('hidden');
+      document.querySelector('[data-tab="checklist"]').click();
+    });
+
+    function renderBreakdown() {
+      document.getElementById('score-breakdown').innerHTML = `
+        <div class="flex justify-between"><span>🕵️ Mystery Silhouette:</span><span>${state.silScore} / ${state.silDeck.length}</span></div>
+        <div class="flex justify-between"><span>✅ True or False:</span><span>${state.tfScore} / ${state.tfDeck.length}</span></div>
+        <div class="flex justify-between"><span>✏️ Fill in the Blanks:</span><span>${state.fbScore} / ${state.fbDeck.length}</span></div>
+        <div class="flex justify-between"><span>🧺 Input / Output / Storage:</span><span>${state.sortScore} / ${state.sortDeck.length}</span></div>
+        <div class="flex justify-between"><span>🧩 Sentence Builder:</span><span>${state.sbScore} / ${state.sbDeck.length}</span></div>
+        <div class="flex justify-between"><span>🎯 Drag &amp; Drop Basket:</span><span>${state.ddScore} / ${state.ddDeck.length}</span></div>
+      `;
+    }
+
+    // ==================== INIT ====================
+    initStudyCorner();
+    renderSilhouette();
+    renderTrueFalse();
+    renderFillBlanks();
+    renderSorter();
+    renderSentenceBuilder();
+    renderDragDrop();
+    renderChecklist();
+    renderStickers();
+    renderBreakdown();
+  </script>
+</body>
+            </html>
