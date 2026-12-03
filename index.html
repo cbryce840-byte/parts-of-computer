@@ -163,6 +163,9 @@
       <button type="button" data-tab="dragdrop" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
         <span>🎯</span> Drag &amp; Drop
       </button>
+      <button type="button" data-tab="draw" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
+        <span>🎨</span> Draw It
+      </button>
       <button type="button" data-tab="checklist" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
         <span>🏆</span> Checklist &amp; Trophy
       </button>
@@ -574,6 +577,85 @@
       </div>
     </section>
 
+    <!-- ==================== 5D. DRAW THE COMPUTER PART ==================== -->
+    <section id="tab-draw" class="tab-panel hidden">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-2 border-fuchsia-200 max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-fuchsia-800">🎨 Draw the Computer Part!</h2>
+            <p class="text-slate-600 font-semibold text-sm sm:text-base">Pick a color, draw the part on the pad, and click Done to earn a star!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="draw-progress" class="bg-fuchsia-100 text-fuchsia-900 font-extrabold px-3.5 py-1.5 rounded-xl text-sm">1 / 7</span>
+            <button id="draw-reset-all" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-3 py-1.5 rounded-xl text-sm">🔄 Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div id="draw-game-area" class="space-y-4">
+          <!-- Prompt Banner -->
+          <div class="bg-gradient-to-r from-fuchsia-50 via-pink-50 to-amber-50 border-2 border-fuchsia-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-700">Your Drawing Challenge:</span>
+              <p id="draw-prompt" class="text-xl sm:text-2xl font-display font-bold text-slate-900"></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="draw-speak" type="button" class="bg-white hover:bg-fuchsia-100 border border-fuchsia-200 text-fuchsia-900 px-3 py-1.5 rounded-xl text-xs font-extrabold">🔊 Read</button>
+              <button id="draw-guide-btn" type="button" class="bg-fuchsia-600 hover:bg-fuchsia-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold shadow-sm">👀 Show Trace Guide</button>
+            </div>
+          </div>
+
+          <!-- Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+            <div class="flex flex-wrap items-center gap-2" id="draw-colors">
+              <button type="button" data-color="#0f172a" class="draw-color-btn w-8 h-8 rounded-full bg-slate-900 ring-4 ring-fuchsia-400" aria-label="Black"></button>
+              <button type="button" data-color="#2563eb" class="draw-color-btn w-8 h-8 rounded-full bg-blue-600" aria-label="Blue"></button>
+              <button type="button" data-color="#ef4444" class="draw-color-btn w-8 h-8 rounded-full bg-red-500" aria-label="Red"></button>
+              <button type="button" data-color="#16a34a" class="draw-color-btn w-8 h-8 rounded-full bg-green-600" aria-label="Green"></button>
+              <button type="button" data-color="#eab308" class="draw-color-btn w-8 h-8 rounded-full bg-yellow-400" aria-label="Yellow"></button>
+              <button type="button" data-color="#9333ea" class="draw-color-btn w-8 h-8 rounded-full bg-purple-600" aria-label="Purple"></button>
+              <button type="button" data-color="#ffffff" class="draw-color-btn px-2.5 py-1 rounded-xl bg-white border-2 border-slate-300 text-xs font-extrabold text-slate-700">🧽 Eraser</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" data-size="4" class="draw-size-btn bg-fuchsia-600 text-white px-2.5 py-1 rounded-lg text-xs font-extrabold">Small</button>
+              <button type="button" data-size="9" class="draw-size-btn bg-white border border-slate-300 text-slate-700 px-2.5 py-1 rounded-lg text-xs font-extrabold">Medium</button>
+              <button type="button" data-size="16" class="draw-size-btn bg-white border border-slate-300 text-slate-700 px-2.5 py-1 rounded-lg text-xs font-extrabold">Big</button>
+              <button id="draw-undo" type="button" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 px-2.5 py-1 rounded-lg text-xs font-extrabold">↩️ Undo</button>
+              <button id="draw-clear" type="button" class="bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 px-2.5 py-1 rounded-lg text-xs font-extrabold">🗑️ Clear</button>
+            </div>
+          </div>
+
+          <!-- Drawing Pad -->
+          <div id="draw-stage" class="relative w-full h-72 sm:h-80 bg-white border-4 border-fuchsia-300 rounded-3xl overflow-hidden shadow-inner">
+            <div id="draw-trace-guide" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none opacity-20 p-6"></div>
+            <canvas id="draw-canvas" class="w-full h-full block cursor-crosshair" style="touch-action: none;"></canvas>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button id="draw-done" type="button" class="flex-1 bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-display font-bold text-lg py-3 rounded-2xl shadow-md border-b-4 border-fuchsia-800 btn-3d">
+              ✅ I'm Done!
+            </button>
+          </div>
+
+          <div id="draw-feedback" class="hidden rounded-2xl p-4 font-bold text-sm sm:text-base flex flex-wrap items-center justify-between gap-3">
+            <span id="draw-fb-text"></span>
+            <div id="draw-compare-art" class="w-20 h-16 bg-white rounded-xl p-1 border border-emerald-200 shrink-0"></div>
+          </div>
+
+          <button id="draw-next" type="button" class="hidden w-full bg-blue-600 hover:bg-blue-700 text-white font-display font-bold text-lg py-3 rounded-2xl shadow-md btn-3d">
+            Next Drawing Challenge ➜
+          </button>
+        </div>
+
+        <div id="draw-complete" class="hidden text-center py-8 space-y-4 animate-pop">
+          <div class="text-6xl">🎨</div>
+          <h3 class="text-3xl font-bold text-fuchsia-800">Super Computer Artist!</h3>
+          <p id="draw-final-msg" class="text-lg font-bold text-slate-700"></p>
+          <button id="draw-play-again" type="button" class="bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-md btn-3d">Draw Again</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== 6. QUICK REVIEW CHECKLIST & TROPHY ==================== -->
     <section id="tab-checklist" class="tab-panel hidden">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -911,6 +993,14 @@
       ddScore: 0,
       ddAnswered: false,
       ddSelectedId: null,
+      drawDeck: shuffleArray(PARTS_DATA),
+      drawIndex: 0,
+      drawScore: 0,
+      drawDone: false,
+      drawGuideOn: false,
+      drawColor: '#0f172a',
+      drawSize: 4,
+      drawStrokes: [],
       checked: [false, false, false, false]
     };
 
@@ -1015,6 +1105,7 @@
         if (target === 'sorter' && ((state.sortIndex === 0 && !state.sortAnswered) || state.sortIndex >= state.sortDeck.length)) resetSorter();
         if (target === 'builder' && ((state.sbIndex === 0 && !state.sbAnswered) || state.sbIndex >= state.sbDeck.length)) resetSentenceBuilder();
         if (target === 'dragdrop' && ((state.ddIndex === 0 && !state.ddAnswered) || state.ddIndex >= state.ddDeck.length)) resetDragDrop();
+        if (target === 'draw') { if ((state.drawIndex === 0 && !state.drawDone && state.drawStrokes.length === 0) || state.drawIndex >= state.drawDeck.length) { resetDraw(); } else { setTimeout(resizeDrawCanvas, 20); } }
       });
     });
 
@@ -1668,6 +1759,207 @@
     document.getElementById('dd-reset').addEventListener('click', resetDragDrop);
     document.getElementById('dd-play-again').addEventListener('click', resetDragDrop);
 
+    // ==================== 5D. DRAW THE COMPUTER PART ====================
+    const drawCanvas = document.getElementById('draw-canvas');
+    const drawCtx = drawCanvas.getContext('2d');
+    let isDrawing = false;
+    let currentStroke = null;
+
+    function resizeDrawCanvas() {
+      const stage = document.getElementById('draw-stage');
+      if (!stage || stage.clientWidth === 0) return;
+      drawCanvas.width = stage.clientWidth;
+      drawCanvas.height = stage.clientHeight;
+      redrawStrokes();
+    }
+
+    function redrawStrokes() {
+      drawCtx.fillStyle = '#ffffff';
+      drawCtx.fillRect(0, 0, drawCanvas.width, drawCanvas.height);
+      drawCtx.lineCap = 'round';
+      drawCtx.lineJoin = 'round';
+      for (const stroke of state.drawStrokes) {
+        if (stroke.points.length === 0) continue;
+        drawCtx.strokeStyle = stroke.color;
+        drawCtx.lineWidth = stroke.size;
+        drawCtx.beginPath();
+        drawCtx.moveTo(stroke.points[0].x, stroke.points[0].y);
+        for (let i = 1; i < stroke.points.length; i++) {
+          drawCtx.lineTo(stroke.points[i].x, stroke.points[i].y);
+        }
+        if (stroke.points.length === 1) {
+          drawCtx.lineTo(stroke.points[0].x + 0.1, stroke.points[0].y + 0.1);
+        }
+        drawCtx.stroke();
+      }
+    }
+
+    function getCanvasPos(e) {
+      const rect = drawCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * drawCanvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * drawCanvas.height
+      };
+    }
+
+    drawCanvas.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      isDrawing = true;
+      drawCanvas.setPointerCapture(e.pointerId);
+      const pos = getCanvasPos(e);
+      const size = state.drawColor === '#ffffff' ? Math.max(18, state.drawSize * 2) : state.drawSize;
+      currentStroke = { color: state.drawColor, size, points: [pos] };
+      state.drawStrokes.push(currentStroke);
+      redrawStrokes();
+    });
+
+    drawCanvas.addEventListener('pointermove', e => {
+      if (!isDrawing || !currentStroke) return;
+      e.preventDefault();
+      currentStroke.points.push(getCanvasPos(e));
+      redrawStrokes();
+    });
+
+    function stopDrawing() {
+      isDrawing = false;
+      currentStroke = null;
+    }
+    drawCanvas.addEventListener('pointerup', stopDrawing);
+    drawCanvas.addEventListener('pointercancel', stopDrawing);
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('tab-draw').classList.contains('hidden')) {
+        resizeDrawCanvas();
+      }
+    });
+
+    document.querySelectorAll('.draw-color-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSound('click');
+        state.drawColor = btn.getAttribute('data-color');
+        document.querySelectorAll('.draw-color-btn').forEach(b => b.classList.remove('ring-4', 'ring-fuchsia-400'));
+        btn.classList.add('ring-4', 'ring-fuchsia-400');
+      });
+    });
+
+    document.querySelectorAll('.draw-size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSound('click');
+        state.drawSize = Number(btn.getAttribute('data-size'));
+        document.querySelectorAll('.draw-size-btn').forEach(b => {
+          b.classList.remove('bg-fuchsia-600', 'text-white');
+          b.classList.add('bg-white', 'border', 'border-slate-300', 'text-slate-700');
+        });
+        btn.classList.remove('bg-white', 'border', 'border-slate-300', 'text-slate-700');
+        btn.classList.add('bg-fuchsia-600', 'text-white');
+      });
+    });
+
+    document.getElementById('draw-undo').addEventListener('click', () => {
+      playSound('click');
+      state.drawStrokes.pop();
+      redrawStrokes();
+    });
+
+    document.getElementById('draw-clear').addEventListener('click', () => {
+      playSound('click');
+      state.drawStrokes = [];
+      redrawStrokes();
+    });
+
+    document.getElementById('draw-guide-btn').addEventListener('click', () => {
+      playSound('click');
+      state.drawGuideOn = !state.drawGuideOn;
+      const guide = document.getElementById('draw-trace-guide');
+      const btn = document.getElementById('draw-guide-btn');
+      if (state.drawGuideOn) {
+        guide.classList.remove('hidden');
+        btn.textContent = '🙈 Hide Trace Guide';
+      } else {
+        guide.classList.add('hidden');
+        btn.textContent = '👀 Show Trace Guide';
+      }
+    });
+
+    function renderDraw() {
+      const area = document.getElementById('draw-game-area');
+      const complete = document.getElementById('draw-complete');
+      if (state.drawIndex >= state.drawDeck.length) {
+        area.classList.add('hidden');
+        complete.classList.remove('hidden');
+        document.getElementById('draw-final-msg').textContent = `You drew all ${state.drawScore} computer parts!`;
+        celebrate();
+        return;
+      }
+
+      area.classList.remove('hidden');
+      complete.classList.add('hidden');
+      state.drawDone = false;
+      state.drawStrokes = [];
+      state.drawGuideOn = false;
+
+      const part = state.drawDeck[state.drawIndex];
+      document.getElementById('draw-progress').textContent = `${state.drawIndex + 1} / ${state.drawDeck.length}`;
+      document.getElementById('draw-prompt').textContent = `Draw a ${part.name}! (${part.short})`;
+      document.getElementById('draw-trace-guide').innerHTML = part.svg;
+      document.getElementById('draw-trace-guide').classList.add('hidden');
+      document.getElementById('draw-guide-btn').textContent = '👀 Show Trace Guide';
+      document.getElementById('draw-feedback').classList.add('hidden');
+      document.getElementById('draw-next').classList.add('hidden');
+      document.getElementById('draw-done').classList.remove('hidden');
+
+      setTimeout(resizeDrawCanvas, 20);
+    }
+
+    document.getElementById('draw-speak').addEventListener('click', () => {
+      const part = state.drawDeck[state.drawIndex];
+      if (part) speakText(`Draw a ${part.name}. ${part.short}.`);
+    });
+
+    document.getElementById('draw-done').addEventListener('click', () => {
+      if (state.drawDone) return;
+      const fb = document.getElementById('draw-feedback');
+      if (state.drawStrokes.length === 0) {
+        playSound('wrong');
+        fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-amber-50 text-amber-900 border border-amber-300';
+        document.getElementById('draw-fb-text').textContent = 'Draw on the pad first before clicking Done!';
+        document.getElementById('draw-compare-art').classList.add('hidden');
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      state.drawDone = true;
+      state.drawScore++;
+      addStar(1);
+      playSound('correct');
+      celebrate();
+
+      const part = state.drawDeck[state.drawIndex];
+      fb.className = 'rounded-2xl p-4 font-bold text-sm sm:text-base bg-emerald-100 text-emerald-900 border border-emerald-300 flex flex-wrap items-center justify-between gap-3 animate-pop';
+      document.getElementById('draw-fb-text').textContent = `🌟 Awesome drawing of a ${part.name}! Compare yours with the picture:`;
+      const cmp = document.getElementById('draw-compare-art');
+      cmp.innerHTML = part.svg;
+      cmp.classList.remove('hidden');
+      fb.classList.remove('hidden');
+
+      document.getElementById('draw-done').classList.add('hidden');
+      document.getElementById('draw-next').classList.remove('hidden');
+    });
+
+    document.getElementById('draw-next').addEventListener('click', () => {
+      state.drawIndex++;
+      renderDraw();
+    });
+
+    function resetDraw() {
+      state.drawDeck = shuffleArray(PARTS_DATA);
+      state.drawIndex = 0;
+      state.drawScore = 0;
+      renderDraw();
+    }
+    document.getElementById('draw-reset-all').addEventListener('click', resetDraw);
+    document.getElementById('draw-play-again').addEventListener('click', resetDraw);
+
     // ==================== 6. CHECKLIST & TROPHY ====================
     function renderChecklist() {
       const box = document.getElementById('checklist-items');
@@ -1746,6 +2038,7 @@
         <div class="flex justify-between"><span>🧺 Input / Output / Storage:</span><span>${state.sortScore} / ${state.sortDeck.length}</span></div>
         <div class="flex justify-between"><span>🧩 Sentence Builder:</span><span>${state.sbScore} / ${state.sbDeck.length}</span></div>
         <div class="flex justify-between"><span>🎯 Drag &amp; Drop Basket:</span><span>${state.ddScore} / ${state.ddDeck.length}</span></div>
+        <div class="flex justify-between"><span>🎨 Draw It:</span><span>${state.drawScore} / ${state.drawDeck.length}</span></div>
       `;
     }
 
@@ -1757,9 +2050,10 @@
     renderSorter();
     renderSentenceBuilder();
     renderDragDrop();
+    renderDraw();
     renderChecklist();
     renderStickers();
     renderBreakdown();
   </script>
 </body>
-            </html>
+</html>
