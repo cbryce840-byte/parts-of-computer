@@ -117,7 +117,7 @@
             <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-tight">Computer Studies</h1>
             <span class="bg-amber-400 text-slate-900 text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">Grade 1</span>
           </div>
-          <p class="text-xs sm:text-sm text-sky-100 font-semibold">Know it. Understand it. You've got this!</p>
+          <p class="text-xs sm:text-sm text-sky-100 font-semibold">Know it • Learn it • Be Ready!</p>
         </div>
       </div>
 
@@ -155,7 +155,7 @@
         <span>✏️</span> Fill in the Blanks
       </button>
       <button type="button" data-tab="sorter" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
-        <span>🧺</span> Input / Output / Storage
+        <span>🧺</span> Input or Output
       </button>
       <button type="button" data-tab="builder" class="nav-pill whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-sky-100 flex items-center gap-1.5">
         <span>🧩</span> Sentence Builder
@@ -184,93 +184,80 @@
         </div>
         <div class="flex flex-wrap gap-2" id="study-subtabs">
           <button type="button" data-subtab="parts" class="study-subbtn bg-blue-600 text-white px-3.5 py-2 rounded-xl text-sm font-extrabold shadow-sm">🖥️ Computer Parts</button>
-          <button type="button" data-subtab="basics" class="study-subbtn bg-sky-100 text-blue-900 hover:bg-sky-200 px-3.5 py-2 rounded-xl text-sm font-extrabold">💡 What &amp; I/O/S</button>
-          <button type="button" data-subtab="uses" class="study-subbtn bg-sky-100 text-blue-900 hover:bg-sky-200 px-3.5 py-2 rounded-xl text-sm font-extrabold">🎮 Uses &amp; Places</button>
+          <button type="button" data-subtab="basics" class="study-subbtn bg-sky-100 text-blue-900 hover:bg-sky-200 px-3.5 py-2 rounded-xl text-sm font-extrabold">💡 Key Words &amp; I/O</button>
+          <button type="button" data-subtab="uses" class="study-subbtn bg-sky-100 text-blue-900 hover:bg-sky-200 px-3.5 py-2 rounded-xl text-sm font-extrabold">🏫 Places &amp; Tips</button>
         </div>
       </div>
 
       <!-- Subtab: Computer Parts -->
       <div id="study-parts" class="study-subpanel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-      <!-- Subtab: What is a Computer + Input/Output/Storage -->
+      <!-- Subtab: Key Words to Remember + Input & Output Devices -->
       <div id="study-basics" class="study-subpanel hidden space-y-5">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-emerald-300">
+          <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-sky-300">
             <div class="flex items-center justify-between gap-3 mb-3">
-              <span class="bg-emerald-600 text-white px-4 py-1 rounded-full text-sm font-extrabold">What is a Computer?</span>
-              <button type="button" class="read-btn bg-emerald-100 hover:bg-emerald-200 text-emerald-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="What is a Computer? A computer is an electronic device that works with data. We use computers at school, home and in many places. Its basic functions are to take data, process it, and give information.">🔊 Read</button>
+              <span class="bg-sky-600 text-white px-4 py-1 rounded-full text-sm font-extrabold">Key Words to Remember</span>
+              <button type="button" class="read-btn bg-sky-100 hover:bg-sky-200 text-sky-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="Key Words to Remember. Computer: an electronic device. Hardware: the parts we can see and touch. Software: the programs we use. System Unit: the brain of the computer.">🔊 Read</button>
             </div>
-            <div class="flex items-center gap-4">
-              <div id="study-laptop-art" class="w-24 h-24 shrink-0"></div>
-              <ul class="space-y-2 text-slate-700 font-bold text-sm sm:text-base">
-                <li class="flex items-start gap-2"><span class="text-emerald-600">●</span> A computer is an <strong>electronic device</strong> that works with <strong>data</strong>.</li>
-                <li class="flex items-start gap-2"><span class="text-emerald-600">●</span> We use computers at <strong>school, home</strong> and in many places.</li>
-              </ul>
+            <div class="flex items-center gap-4 mb-3">
+              <div id="study-laptop-art" class="w-20 h-20 shrink-0"></div>
+              <p class="text-sm font-bold text-slate-600">Learn these 4 important computer words!</p>
             </div>
-            <div class="mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
-              <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">Basic Functions of a Computer:</p>
-              <div class="flex items-center justify-between text-center gap-2 text-xs sm:text-sm font-extrabold text-emerald-950">
-                <span class="bg-white px-2.5 py-1.5 rounded-xl border border-emerald-200 flex-1">1. Take Data</span>
-                <span>➔</span>
-                <span class="bg-white px-2.5 py-1.5 rounded-xl border border-emerald-200 flex-1">2. Process It</span>
-                <span>➔</span>
-                <span class="bg-white px-2.5 py-1.5 rounded-xl border border-emerald-200 flex-1">3. Give Info</span>
-              </div>
-            </div>
+            <ul class="space-y-2.5 text-slate-800 font-bold text-sm sm:text-base">
+              <li class="bg-sky-50 border border-sky-200 rounded-2xl px-3.5 py-2.5"><span class="text-blue-700 font-extrabold">Computer</span> – an electronic device</li>
+              <li class="bg-sky-50 border border-sky-200 rounded-2xl px-3.5 py-2.5"><span class="text-blue-700 font-extrabold">Hardware</span> – the parts we can see and touch</li>
+              <li class="bg-sky-50 border border-sky-200 rounded-2xl px-3.5 py-2.5"><span class="text-blue-700 font-extrabold">Software</span> – the programs we use</li>
+              <li class="bg-sky-50 border border-sky-200 rounded-2xl px-3.5 py-2.5"><span class="text-blue-700 font-extrabold">System Unit</span> – the brain of the computer</li>
+            </ul>
           </div>
 
           <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-purple-300">
             <div class="flex items-center justify-between gap-3 mb-3">
-              <span class="bg-purple-600 text-white px-4 py-1 rounded-full text-sm font-extrabold">Input, Output &amp; Storage</span>
-              <button type="button" class="read-btn bg-purple-100 hover:bg-purple-200 text-purple-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="Input means put data in, like a keyboard and mouse. Output means get information out, like a monitor, speakers, and printer. Storage means keep information, like files on a USB flash drive.">🔊 Read</button>
+              <span class="bg-purple-600 text-white px-4 py-1 rounded-full text-sm font-extrabold">Input &amp; Output Devices</span>
+              <button type="button" class="read-btn bg-purple-100 hover:bg-purple-200 text-purple-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="Input Devices put data in, like the Keyboard and Mouse. Output Devices give information out, like the Monitor and Printer.">🔊 Read</button>
             </div>
-            <div class="space-y-3 text-sm sm:text-base">
-              <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 flex items-center gap-3">
-                <span class="text-2xl">⌨️</span>
-                <div>
-                  <span class="font-extrabold text-blue-800">Input:</span> Put data <strong>in</strong> (keyboard, mouse).
+            <div class="space-y-4 text-sm sm:text-base mt-2">
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-2xl">⌨️</span>
+                  <span class="font-display font-bold text-lg text-blue-800">Input Devices</span>
                 </div>
+                <p class="font-bold text-slate-700">Put data <strong>in</strong>: <strong>Keyboard, Mouse</strong></p>
               </div>
-              <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-center gap-3">
-                <span class="text-2xl">🖥️</span>
-                <div>
-                  <span class="font-extrabold text-amber-800">Output:</span> Get information <strong>out</strong> (monitor, speakers, printer).
+              <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-2xl">🖥️</span>
+                  <span class="font-display font-bold text-lg text-amber-800">Output Devices</span>
                 </div>
-              </div>
-              <div class="bg-purple-50 border border-purple-200 rounded-2xl p-3 flex items-center gap-3">
-                <span class="text-2xl">💾</span>
-                <div>
-                  <span class="font-extrabold text-purple-800">Storage:</span> <strong>Keep</strong> information (e.g. files on a USB drive).
-                </div>
+                <p class="font-bold text-slate-700">Give information <strong>out</strong>: <strong>Monitor, Printer</strong></p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Subtab: Uses & Places -->
+      <!-- Subtab: Places & Tips for Success -->
       <div id="study-uses" class="study-subpanel hidden grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-green-300">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <span class="bg-green-600 text-white px-4 py-1 rounded-full text-sm font-extrabold">Computer Uses</span>
-            <button type="button" class="read-btn bg-green-100 hover:bg-green-200 text-green-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="We use computers to: Type and write, Play games, Draw and create, Find information, and Talk to family and friends.">🔊 Read</button>
-          </div>
-          <p class="font-extrabold text-slate-700 mb-3">We use computers to:</p>
-          <ul class="space-y-2.5 text-slate-800 font-bold">
-            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2 rounded-xl border border-green-200"><span>✅</span> Type and write</li>
-            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2 rounded-xl border border-green-200"><span>✅</span> Play games</li>
-            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2 rounded-xl border border-green-200"><span>✅</span> Draw and create</li>
-            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2 rounded-xl border border-green-200"><span>✅</span> Find information</li>
-            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2 rounded-xl border border-green-200"><span>✅</span> Talk to family and friends</li>
-          </ul>
-        </div>
-
         <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-orange-300">
           <div class="flex items-center justify-between gap-3 mb-4">
-            <span class="bg-orange-500 text-white px-4 py-1 rounded-full text-sm font-extrabold">Places Computers Are Used</span>
-            <button type="button" class="read-btn bg-orange-100 hover:bg-orange-200 text-orange-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="Places computers are used include School, Home, Church, and Hospital.">🔊 Read</button>
+            <span class="bg-orange-500 text-white px-4 py-1 rounded-full text-sm font-extrabold">Places That Use Computers</span>
+            <button type="button" class="read-btn bg-orange-100 hover:bg-orange-200 text-orange-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="Computers are used in School, Hospital, Library, and Airport.">🔊 Read</button>
           </div>
           <div class="grid grid-cols-2 gap-3" id="study-places-grid"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-green-300">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="bg-green-600 text-white px-4 py-1 rounded-full text-sm font-extrabold">Tips for Success</span>
+            <button type="button" class="read-btn bg-green-100 hover:bg-green-200 text-green-900 px-3 py-1 rounded-xl text-xs font-extrabold" data-say="Tips for Success: Learn the names of the parts. Know what each part does. Remember places where computers are used. Use the computer safely!">🔊 Read</button>
+          </div>
+          <ul class="space-y-2.5 text-slate-800 font-bold">
+            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2.5 rounded-xl border border-green-200"><span>⭐</span> Learn the names of the parts.</li>
+            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2.5 rounded-xl border border-green-200"><span>⭐</span> Know what each part does.</li>
+            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2.5 rounded-xl border border-green-200"><span>⭐</span> Remember places where computers are used.</li>
+            <li class="flex items-center gap-2.5 bg-green-50 px-3.5 py-2.5 rounded-xl border border-green-200"><span>⭐</span> Use the computer safely!</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -420,8 +407,8 @@
       <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-2 border-purple-200 max-w-3xl mx-auto">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-purple-800">🧺 Input, Output &amp; Storage Sorter</h2>
-            <p class="text-slate-600 font-semibold text-sm sm:text-base">Choose whether each device is <strong>Input</strong>, <strong>Output</strong>, or <strong>Storage</strong>!</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-purple-800">🧺 Input or Output Sorter</h2>
+            <p class="text-slate-600 font-semibold text-sm sm:text-base">Choose whether each device is an <strong>Input Device</strong> or an <strong>Output Device</strong>!</p>
           </div>
           <div class="flex items-center gap-2">
             <span id="sort-progress" class="bg-purple-100 text-purple-900 font-extrabold px-3.5 py-1.5 rounded-xl text-sm">1 / 6</span>
@@ -436,15 +423,12 @@
             <p id="sort-desc" class="text-slate-600 font-bold text-sm mt-1"></p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button type="button" data-cat="Input" class="sort-btn bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-lg py-4 px-3 rounded-2xl shadow-md border-b-4 border-sky-700 btn-3d">
-              ⌨️ Input<br><span class="text-xs font-body font-bold opacity-90">(Put data in)</span>
+              ⌨️ Input Device<br><span class="text-xs font-body font-bold opacity-90">(Put data in)</span>
             </button>
             <button type="button" data-cat="Output" class="sort-btn bg-amber-500 hover:bg-amber-600 text-slate-900 font-display font-bold text-lg py-4 px-3 rounded-2xl shadow-md border-b-4 border-amber-700 btn-3d">
-              🖥️ Output<br><span class="text-xs font-body font-bold opacity-90">(Get info out)</span>
-            </button>
-            <button type="button" data-cat="Storage" class="sort-btn bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-lg py-4 px-3 rounded-2xl shadow-md border-b-4 border-purple-800 btn-3d">
-              💾 Storage<br><span class="text-xs font-body font-bold opacity-90">(Keep files)</span>
+              🖥️ Output Device<br><span class="text-xs font-body font-bold opacity-90">(Give information out)</span>
             </button>
           </div>
 
@@ -802,8 +786,8 @@
         id: 'monitor',
         name: 'Monitor',
         short: 'Shows pictures and words',
-        category: 'Output',
-        clue: 'I look like a TV screen and I show pictures and words!',
+        category: 'Output Device',
+        clue: 'I look like a screen and I show pictures and words!',
         svg: SVGS.monitor,
         color: 'border-sky-300 bg-sky-50'
       },
@@ -811,124 +795,99 @@
         id: 'keyboard',
         name: 'Keyboard',
         short: 'Lets you type',
-        category: 'Input',
-        clue: 'I have many letter and number buttons that let you type!',
+        category: 'Input Device',
+        clue: 'I have letter and number keys that let you type!',
         svg: SVGS.keyboard,
         color: 'border-indigo-300 bg-indigo-50'
       },
       {
         id: 'mouse',
         name: 'Mouse',
-        short: 'Lets you point and click',
-        category: 'Input',
-        clue: 'You hold me in your hand to point and click on the screen!',
+        short: 'Helps you point, click and select',
+        category: 'Input Device',
+        clue: 'You hold me in your hand to point, click and select!',
         svg: SVGS.mouse,
         color: 'border-teal-300 bg-teal-50'
       },
       {
         id: 'systemUnit',
         name: 'System Unit',
-        short: 'Processes information',
-        category: 'Processing',
-        clue: 'I am the main box of the computer that processes information!',
+        short: 'Processes data and stores information (Brain)',
+        category: 'Brain of Computer',
+        clue: 'I am the brain of the computer! I process data and store information.',
         svg: SVGS.systemUnit,
         color: 'border-blue-300 bg-blue-50'
       },
       {
-        id: 'speakers',
-        name: 'Speakers',
-        short: 'Play sound',
-        category: 'Output',
-        clue: 'We come in a pair and play music and sound out loud!',
-        svg: SVGS.speakers,
-        color: 'border-amber-300 bg-amber-50'
-      },
-      {
         id: 'printer',
         name: 'Printer',
-        short: 'Prints paper',
-        category: 'Output',
-        clue: 'I put your pictures and words onto real paper!',
+        short: 'Gives information out on paper',
+        category: 'Output Device',
+        clue: 'I am an output device that prints your pictures and words on paper!',
         svg: SVGS.printer,
         color: 'border-rose-300 bg-rose-50'
-      },
-      {
-        id: 'usb',
-        name: 'USB Flash Drive',
-        short: 'Storage — keeps files',
-        category: 'Storage',
-        clue: 'I am a small storage device that keeps your files safe!',
-        svg: SVGS.usb,
-        color: 'border-purple-300 bg-purple-50'
       }
     ];
 
     const PLACES_DATA = [
-      { name: 'School', icon: '🏫', desc: 'Helps teachers and students learn' },
-      { name: 'Home', icon: '🏠', desc: 'Play games, draw, and talk to family' },
-      { name: 'Church', icon: '⛪', desc: 'Shows songs and helps organize events' },
-      { name: 'Hospital', icon: '🏥', desc: 'Helps doctors keep patient records' }
+      { name: 'School', icon: '🏫', desc: 'Helps students and teachers learn' },
+      { name: 'Hospital', icon: '🏥', desc: 'Helps doctors care for patients' },
+      { name: 'Library', icon: '📚', desc: 'Helps people find books and info' },
+      { name: 'Airport', icon: '✈️', desc: 'Helps track flights and tickets' }
     ];
 
     const TRUE_FALSE_QUESTIONS = [
-      { topic: 'What is a Computer?', q: 'A computer is an electronic device that works with data.', a: true, exp: 'Yes! A computer is an electronic device that takes data, processes it, and gives information.' },
-      { topic: 'Computer Parts', q: 'The Monitor lets you type letters and numbers.', a: false, exp: 'False! The Keyboard lets you type. The Monitor shows pictures and words.' },
-      { topic: 'Computer Parts', q: 'The Mouse lets you point and click on items.', a: true, exp: 'Correct! A mouse lets you point and click.' },
-      { topic: 'Computer Parts', q: 'The System Unit processes information.', a: true, exp: 'Yes! The System Unit is the brain box that processes information.' },
-      { topic: 'Computer Parts', q: 'Speakers are used to print paper.', a: false, exp: 'False! Speakers play sound. The Printer prints paper.' },
-      { topic: 'Input, Output & Storage', q: 'A Keyboard and Mouse are Input devices because they put data in.', a: true, exp: 'Correct! Input means putting data into the computer.' },
-      { topic: 'Input, Output & Storage', q: 'A Monitor, Speakers, and Printer are Output devices.', a: true, exp: 'Yes! Output devices get information out of the computer.' },
-      { topic: 'Input, Output & Storage', q: 'Storage means throwing away all your files.', a: false, exp: 'False! Storage means keeping information, like saving files.' },
-      { topic: 'Computer Uses', q: 'We can use computers to draw, create, and play games.', a: true, exp: 'Yes! We use computers to type and write, play games, draw and create, find information, and talk to family and friends.' },
-      { topic: 'Computer Uses', q: 'We cannot use computers to talk to family and friends.', a: false, exp: 'False! Talking to family and friends is one of the main uses of a computer!' },
-      { topic: 'Places Computers Are Used', q: 'Computers are used at School, Home, Church, and Hospital.', a: true, exp: 'Yes! Those are the four places shown on your study guide.' },
-      { topic: 'Basic Functions', q: 'The basic functions of a computer are to take data, process it, and give information.', a: true, exp: 'Awesome! Take data -> Process it -> Give information.' }
+      { topic: 'Key Words', q: 'A Computer is an electronic device.', a: true, exp: 'Yes! A computer is an electronic device.' },
+      { topic: 'Key Words', q: 'Hardware means the parts of a computer we can see and touch.', a: true, exp: 'Correct! Hardware is the parts we can see and touch.' },
+      { topic: 'Key Words', q: 'Software means the programs we use on a computer.', a: true, exp: 'Yes! Software is the programs we use.' },
+      { topic: 'Key Words', q: 'The Monitor is the brain of the computer.', a: false, exp: 'False! The System Unit is the brain of the computer. The Monitor shows pictures and words.' },
+      { topic: 'What Each Part Does', q: 'The Keyboard lets you type.', a: true, exp: 'Yes! The Keyboard lets you type.' },
+      { topic: 'What Each Part Does', q: 'The Mouse helps you point, click and select.', a: true, exp: 'Correct! The Mouse helps you point, click and select.' },
+      { topic: 'What Each Part Does', q: 'The System Unit processes data and stores information.', a: true, exp: 'Yes! The System Unit processes data and stores information.' },
+      { topic: 'Input & Output Devices', q: 'A Keyboard and Mouse are Input Devices because they put data in.', a: true, exp: 'Correct! Input devices put data in.' },
+      { topic: 'Input & Output Devices', q: 'A Monitor and Printer are Output Devices because they give information out.', a: true, exp: 'Yes! Output devices give information out.' },
+      { topic: 'Input & Output Devices', q: 'A Printer is an Input Device.', a: false, exp: 'False! A Printer is an Output Device because it gives information out.' },
+      { topic: 'Places That Use Computers', q: 'Computers are used in School, Hospital, Library, and Airport.', a: true, exp: 'Yes! Those are the 4 places on your study guide!' },
+      { topic: 'Tips for Success', q: 'We should always use the computer safely!', a: true, exp: 'Yes! Using the computer safely is an important Tip for Success!' }
     ];
 
     const FILL_BLANKS_QUESTIONS = [
-      { topic: 'What is a Computer?', sentence: 'A computer is an _______ device that works with data.', answer: 'electronic', options: ['electronic', 'wooden', 'paper', 'plastic'] },
-      { topic: 'Computer Parts', sentence: 'The _______ shows pictures and words.', answer: 'Monitor', options: ['Monitor', 'Keyboard', 'Printer', 'Speakers'] },
-      { topic: 'Computer Parts', sentence: 'The _______ lets you type.', answer: 'Keyboard', options: ['Mouse', 'Keyboard', 'Monitor', 'System Unit'] },
-      { topic: 'Computer Parts', sentence: 'The _______ lets you point and click.', answer: 'Mouse', options: ['Printer', 'Speakers', 'Mouse', 'Monitor'] },
-      { topic: 'Computer Parts', sentence: 'The _______ processes information.', answer: 'System Unit', options: ['System Unit', 'Keyboard', 'Mouse', 'Printer'] },
-      { topic: 'Computer Parts', sentence: 'The _______ play sound.', answer: 'Speakers', options: ['Monitor', 'Speakers', 'Mouse', 'Keyboard'] },
-      { topic: 'Computer Parts', sentence: 'The _______ prints paper.', answer: 'Printer', options: ['Printer', 'System Unit', 'Speakers', 'Monitor'] },
-      { topic: 'Input, Output & Storage', sentence: '_______ means to put data in (like keyboard and mouse).', answer: 'Input', options: ['Input', 'Output', 'Storage', 'Printing'] },
-      { topic: 'Input, Output & Storage', sentence: '_______ means to get information out (like monitor, speakers, printer).', answer: 'Output', options: ['Input', 'Output', 'Storage', 'Typing'] },
-      { topic: 'Input, Output & Storage', sentence: '_______ means to keep information (for example, files).', answer: 'Storage', options: ['Input', 'Output', 'Storage', 'Clicking'] },
-      { topic: 'Computer Uses', sentence: 'We use computers to find _______ and talk to family and friends.', answer: 'information', options: ['information', 'apples', 'shoes', 'pillows'] },
-      { topic: 'Places Computers Are Used', sentence: 'Computers are used at School, Home, Church, and _______.', answer: 'Hospital', options: ['Hospital', 'Jungle', 'Ocean', 'Moon'] }
+      { topic: 'Key Words', sentence: 'A Computer is an _______ device.', answer: 'electronic', options: ['electronic', 'wooden', 'paper', 'soft'] },
+      { topic: 'Key Words', sentence: '_______ is the parts we can see and touch.', answer: 'Hardware', options: ['Hardware', 'Software', 'Airport', 'Library'] },
+      { topic: 'Key Words', sentence: '_______ is the programs we use.', answer: 'Software', options: ['Software', 'Hardware', 'Monitor', 'Mouse'] },
+      { topic: 'Key Words', sentence: 'The System Unit is the _______ of the computer.', answer: 'brain', options: ['brain', 'screen', 'wheel', 'paper'] },
+      { topic: 'What Each Part Does', sentence: 'The _______ shows pictures and words.', answer: 'Monitor', options: ['Monitor', 'Keyboard', 'Mouse', 'System Unit'] },
+      { topic: 'What Each Part Does', sentence: 'The _______ lets you type.', answer: 'Keyboard', options: ['Keyboard', 'Monitor', 'Mouse', 'Printer'] },
+      { topic: 'What Each Part Does', sentence: 'The _______ helps you point, click and select.', answer: 'Mouse', options: ['Mouse', 'Monitor', 'Keyboard', 'System Unit'] },
+      { topic: 'What Each Part Does', sentence: 'The _______ processes data and stores information.', answer: 'System Unit', options: ['System Unit', 'Mouse', 'Printer', 'Monitor'] },
+      { topic: 'Input & Output', sentence: '_______ Devices put data in (Keyboard, Mouse).', answer: 'Input', options: ['Input', 'Output', 'Safe', 'Library'] },
+      { topic: 'Input & Output', sentence: '_______ Devices give information out (Monitor, Printer).', answer: 'Output', options: ['Output', 'Input', 'Hardware', 'Software'] },
+      { topic: 'Places', sentence: 'Computers are used in School, Hospital, _______, and Airport.', answer: 'Library', options: ['Library', 'Jungle', 'Ocean', 'Moon'] },
+      { topic: 'Tips for Success', sentence: 'Always use the computer _______!', answer: 'safely', options: ['safely', 'loudly', 'sleepily', 'wet'] }
     ];
 
     const SORTER_ITEMS = [
-      { id: 'keyboard', name: 'Keyboard', desc: 'Lets you type letters and numbers into the computer', category: 'Input', svg: SVGS.keyboard },
-      { id: 'monitor', name: 'Monitor', desc: 'Shows pictures and words on the screen', category: 'Output', svg: SVGS.monitor },
-      { id: 'usb', name: 'USB Flash Drive', desc: 'Keeps your files and information safe', category: 'Storage', svg: SVGS.usb },
-      { id: 'mouse', name: 'Mouse', desc: 'Lets you point and click to tell the computer what to do', category: 'Input', svg: SVGS.mouse },
-      { id: 'speakers', name: 'Speakers', desc: 'Plays music and sound out from the computer', category: 'Output', svg: SVGS.speakers },
-      { id: 'printer', name: 'Printer', desc: 'Prints your pictures and words out onto paper', category: 'Output', svg: SVGS.printer }
+      { id: 'keyboard', name: 'Keyboard', desc: 'Put data in by typing', category: 'Input', svg: SVGS.keyboard },
+      { id: 'mouse', name: 'Mouse', desc: 'Put data in by pointing, clicking and selecting', category: 'Input', svg: SVGS.mouse },
+      { id: 'monitor', name: 'Monitor', desc: 'Give information out by showing pictures and words', category: 'Output', svg: SVGS.monitor },
+      { id: 'printer', name: 'Printer', desc: 'Give information out on paper', category: 'Output', svg: SVGS.printer }
     ];
 
     const DRAG_DROP_ITEMS = [
       { id: 'monitor', name: 'Monitor', svg: SVGS.monitor, prompt: 'Drag the part that shows pictures and words into the basket!' },
       { id: 'keyboard', name: 'Keyboard', svg: SVGS.keyboard, prompt: 'Drag the part that lets you type into the basket!' },
-      { id: 'mouse', name: 'Mouse', svg: SVGS.mouse, prompt: 'Drag the part that lets you point and click into the basket!' },
-      { id: 'systemUnit', name: 'System Unit', svg: SVGS.systemUnit, prompt: 'Drag the part that processes information into the basket!' },
-      { id: 'speakers', name: 'Speakers', svg: SVGS.speakers, prompt: 'Drag the part that plays sound into the basket!' },
-      { id: 'printer', name: 'Printer', svg: SVGS.printer, prompt: 'Drag the part that prints paper into the basket!' },
-      { id: 'usb', name: 'USB Flash Drive', svg: SVGS.usb, prompt: 'Drag the storage device that keeps files into the basket!' },
-      { id: 'laptop', name: 'Laptop Computer', svg: SVGS.laptop, prompt: 'Drag the electronic device we use at school and home into the basket!' }
+      { id: 'mouse', name: 'Mouse', svg: SVGS.mouse, prompt: 'Drag the part that helps you point, click and select into the basket!' },
+      { id: 'systemUnit', name: 'System Unit', svg: SVGS.systemUnit, prompt: 'Drag the brain of the computer that processes data into the basket!' },
+      { id: 'printer', name: 'Printer', svg: SVGS.printer, prompt: 'Drag the output device that gives information out on paper into the basket!' }
     ];
 
     const SENTENCE_BUILDER_ITEMS = [
       { id: 'monitor', label: 'Monitor', svg: SVGS.monitor, words: ['The', 'monitor', 'shows', 'pictures', 'and', 'words'] },
       { id: 'keyboard', label: 'Keyboard', svg: SVGS.keyboard, words: ['The', 'keyboard', 'lets', 'you', 'type'] },
-      { id: 'mouse', label: 'Mouse', svg: SVGS.mouse, words: ['The', 'mouse', 'lets', 'you', 'point', 'and', 'click'] },
-      { id: 'systemUnit', label: 'System Unit', svg: SVGS.systemUnit, words: ['The', 'system', 'unit', 'processes', 'information'] },
-      { id: 'speakers', label: 'Speakers', svg: SVGS.speakers, words: ['The', 'speakers', 'play', 'sound'] },
-      { id: 'printer', label: 'Printer', svg: SVGS.printer, words: ['The', 'printer', 'prints', 'paper'] },
-      { id: 'usb', label: 'USB Flash Drive', svg: SVGS.usb, words: ['The', 'USB', 'drive', 'keeps', 'files'] },
-      { id: 'laptop', label: 'Computer', svg: SVGS.laptop, words: ['A', 'computer', 'works', 'with', 'data'] }
+      { id: 'mouse', label: 'Mouse', svg: SVGS.mouse, words: ['The', 'mouse', 'helps', 'you', 'point', 'and', 'click'] },
+      { id: 'systemUnit', label: 'System Unit', svg: SVGS.systemUnit, words: ['The', 'system', 'unit', 'is', 'the', 'brain'] },
+      { id: 'printer', label: 'Printer', svg: SVGS.printer, words: ['The', 'printer', 'is', 'an', 'output', 'device'] },
+      { id: 'laptop', label: 'Computer', svg: SVGS.laptop, words: ['A', 'computer', 'is', 'an', 'electronic', 'device'] }
     ];
 
     function shuffleArray(arr) {
@@ -956,10 +915,12 @@
     ];
 
     const CHECKLIST_ITEMS = [
-      'I can name the main parts of a computer.',
-      'I know what input and output mean.',
-      'I can say where computers are used.',
-      'I know what a computer does.'
+      'I know the names of the main parts (Monitor, Keyboard, Mouse, System Unit).',
+      'I know what each part does.',
+      'I know Input Devices (Keyboard, Mouse) and Output Devices (Monitor, Printer).',
+      'I remember places where computers are used (School, Hospital, Library, Airport).',
+      'I know the Key Words: Computer, Hardware, Software, System Unit.',
+      'I know how to use the computer safely!'
     ];
 
     // ==================== STATE & AUDIO ====================
@@ -1001,7 +962,7 @@
       drawColor: '#0f172a',
       drawSize: 4,
       drawStrokes: [],
-      checked: [false, false, false, false]
+      checked: [false, false, false, false, false, false]
     };
 
     let audioCtx = null;
@@ -1117,7 +1078,7 @@
 
     // ==================== 1. STUDY CORNER ====================
     function initStudyCorner() {
-      document.getElementById('header-mascot').innerHTML = SVGS.mascot;
+      document.getElementById('header-mascot').innerHTML = SVGS.laptop;
       document.getElementById('study-laptop-art').innerHTML = SVGS.laptop;
 
       const partsGrid = document.getElementById('study-parts');
